@@ -2,7 +2,7 @@
 
 [학습 사이트 열기](https://chahero.github.io/abstain-dti-learning/)
 
-신약 발굴 AI를 공부하기 위한 한국어 개인 학습 자료입니다. 메인 화면에서 **포켓 그림 교재**, **Docking Agent 구현·실험 기록**, **논문 음성 웹 발표**, **RELIABLE-BA 논문 핵심 해설**, **벤치마크 데이터셋을 이용한 DeepDTA·Boltz-2 결합 친화도 예측 비교**를 선택할 수 있습니다.
+신약 발굴 AI를 공부하기 위한 한국어 개인 학습 자료입니다. 메인 화면에서 **포켓 그림 교재**, **Docking Agent 구현·실험 기록**, **논문 음성 웹 발표**, **RELIABLE-BA 논문 핵심 해설**, **벤치마크 데이터셋을 이용한 DeepDTA·Boltz-2 결합 친화도 예측 비교**, **LLM의 결합 친화도 추정·판정 실험**을 선택할 수 있습니다.
 
 ## 단백질 포켓과 결합 구조 예측
 
@@ -44,6 +44,14 @@ Vina·Vina-GPU의 공통 `dock(request)`·CLI와 DiffDock-L 별도 실행 경로
 - 참고 통계: 원래 MAE·중심화는 접힌 항목 · 두 모델의 Kd 정확도 우열 판정에 사용하지 않음
 - 한계: 관련 타겟 2종·목적 선정 화합물 6개 · 학습 범위·Zn/MSA 입력 차이 · Boltz 학습 중복 미확인
 - 범위: 개인 학습용 모델 비교 · 저장 예측 보존 · 재추론·추가 학습·독립 보정 없음
+
+## LLM의 결합 친화도 추정과 판정
+
+[두 실험 보기](https://chahero.github.io/abstain-dti-learning/experiments/affinity-tool-verification/) · [10회 반복 결과](https://chahero.github.io/abstain-dti-learning/experiments/affinity-tool-verification/#repeat-estimate) · [200회 응답 CSV](https://chahero.github.io/abstain-dti-learning/experiments/affinity-tool-verification/data/repeat-v2-01.csv)
+
+- 직접 추정 · 모델 5개, BindingDB 42개 조합, 실측값 대비 pKd 오차
+- 후보 판정 · 모델 5개, BindingDB 18개 조합, 정상값과 두 종류의 교란값
+- 반복 평가 · 같은 CDK2·CHEMBL3099763 조합을 조건별 10회 실행, 모델별 응답 원문 열람
 
 ## AI Agents That Matter · 웹 발표
 
