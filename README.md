@@ -47,10 +47,11 @@ Vina·Vina-GPU의 공통 `dock(request)`·CLI와 DiffDock-L 별도 실행 경로
 
 ## LLM의 결합 친화도 추정과 판정
 
-[두 실험 보기](https://chahero.github.io/abstain-dti-learning/experiments/affinity-tool-verification/) · [10회 반복 결과](https://chahero.github.io/abstain-dti-learning/experiments/affinity-tool-verification/#repeat-estimate) · [200회 응답 CSV](https://chahero.github.io/abstain-dti-learning/experiments/affinity-tool-verification/data/repeat-v2-01.csv)
+[세 실험 보기](https://chahero.github.io/abstain-dti-learning/experiments/affinity-tool-verification/) · [10회 반복 결과](https://chahero.github.io/abstain-dti-learning/experiments/affinity-tool-verification/#repeat-estimate) · [200회 응답 CSV](https://chahero.github.io/abstain-dti-learning/experiments/affinity-tool-verification/data/repeat-v2-01.csv)
 
 - 직접 추정 · 모델 5개, BindingDB 42개 조합, 실측값 대비 pKd 오차
 - 후보 판정 · 모델 5개, BindingDB 18개 조합, 정상값과 두 종류의 교란값
+- [도구 사용 비교](https://chahero.github.io/abstain-dti-learning/experiments/affinity-tool-verification/#tool-pilot) · GPT-6.2 Sol, BindingDB v2 6쌍 × 5조건, 무도구·ToolUniverse·자체 구조
 - 반복 평가 · 같은 CDK2·CHEMBL3099763 조합을 조건별 10회 실행, 모델별 응답 원문 열람
 
 ## AI Agents That Matter · 웹 발표

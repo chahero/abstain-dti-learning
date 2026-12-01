@@ -167,3 +167,81 @@ footer .wrap { min-height: 64px; display: flex; justify-content: space-between; 
   .trial-hint, .model-link span, .trial-dialog { display: none; }
   .model-link { color: inherit; text-decoration: none; }
 }
+
+/* Experiment 3 */
+.hero-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tool-pilot { --accent: #265e83; --tone: #edf4f8; --edge: #bfd5e4; }
+.pilot-intent { margin-top: 12px; max-width: 78ch; font-size: .93rem; }
+.pilot-lanes { display: grid; gap: 8px; margin: 0; }
+.pilot-lanes > div { padding: 10px 12px; background: var(--tone); border-left: 2px solid var(--edge); }
+.pilot-lanes dt { color: var(--accent); font-weight: 720; font-size: .92rem; }
+.pilot-lanes dd { margin: 2px 0 0; font-size: .87rem; }
+.pilot-table-scroll { overflow-x: auto; }
+.pilot-table { min-width: 590px; }
+.pilot-table th:first-child { width: 32%; }
+.pilot-table tbody tr:nth-child(even) { background: #f2f7fa; }
+.pilot-matrix { min-width: 740px; }
+.pilot-matrix th:first-child { width: 14%; }
+.pilot-matrix small { color: var(--subtle); }
+.pilot-found { color: var(--accent); font-weight: 720; }
+.pilot-verdict { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: .85em; white-space: nowrap; }
+.pilot-verdict.right { background: #e2efe8; color: #185640; }
+.pilot-verdict.wrong { background: #f7e9e7; color: #842f30; }
+.pilot-verdict.inconclusive { background: #e9ecf1; color: #454c59; }
+.pilot-insights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+.pilot-insights article { padding: 14px; border-top: 2px solid var(--accent); background: var(--tone); }
+.pilot-insights h3 { margin-bottom: 4px; font-size: 1rem; }
+.pilot-insights p { font-size: .87rem; }
+.pilot-case-list { margin-top: 14px; border-top: 1px solid var(--edge); }
+.pilot-case { border-bottom: 1px solid var(--edge); }
+.pilot-case > summary, .pilot-method-note > summary { padding: 8px 6px; color: var(--accent); font-weight: 680; cursor: pointer; }
+.pilot-responses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 9px; margin-bottom: 10px; }
+.pilot-response { min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: white; }
+.pilot-response h4 { margin-bottom: 4px; font-size: .9rem; }
+.pilot-confidence, .pilot-response ul, .pilot-response summary, .pilot-method-note { font-size: .82rem; }
+.pilot-confidence, .pilot-method-note p { color: var(--subtle); }
+.pilot-response ul { margin: 5px 0; padding-left: 17px; }
+.pilot-response summary { color: var(--accent); cursor: pointer; }
+.pilot-response pre { margin: 5px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .75rem; }
+.pilot-method-note { margin-top: 8px; }
+.pilot-method-note p { margin-top: 5px; }
+
+@media (max-width: 720px) {
+  html { scroll-padding-top: 92px; }
+  .hero-grid, .pilot-insights { grid-template-columns: 1fr; }
+  .pilot-table th:first-child, .pilot-table td { padding-inline: 6px; }
+}
+
+/* Experiments 1 and 2 tool follow-ups */
+.followup-links { margin-top: 15px; }
+.followup-links + .repeat-links { margin-top: 8px; }
+.tool-followup > h4 { margin-top: 16px; font-size: .96rem; }
+.tool-followup .pilot-table-scroll { margin-top: 9px; }
+.followup-table { min-width: 500px; }
+.followup-table th:first-child { width: 22%; }
+.followup-table td small { display: block; color: var(--subtle); }
+.followup-table tbody tr:nth-child(even) { background: #f3f7f5; }
+.judgment .followup-table tbody tr:nth-child(even) { background: #f7f5fa; }
+.followup-pkd-cases th:first-child, .followup-candidate-cases th:first-child { width: 12%; }
+.followup-candidate-overview { min-width: 665px; }
+.followup-candidate-overview th:first-child { width: 18%; }
+.followup-candidate-cases { min-width: 610px; }
+.direct-measurement {
+  display: inline-block;
+  padding: 1px 7px;
+  border: 1px solid #b0d0c4;
+  border-radius: 4px;
+  background: #eaf5ee;
+  color: #185640;
+  white-space: nowrap;
+  font-size: .72rem;
+  font-weight: 720;
+}
+.followup-table .direct-measurement { display: table; margin: 3px auto 0; }
+.followup-details { margin-top: 12px; }
+.followup-details > summary { padding: 6px 0; color: var(--accent); font-weight: 680; cursor: pointer; }
+
+@media print {
+  .followup-table { min-width: 0; }
+  .followup-table .direct-measurement { white-space: normal; }
+}

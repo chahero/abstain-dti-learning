@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="BindingDB를 기준으로 도구 없이 결합 친화도를 추정하고, 후보 Kd의 일치 여부를 판정한 두 실험.">
+  <meta name="description" content="BindingDB 실측값에 대한 LLM 직접 추정, 후보 Kd 판정, ToolUniverse·구조 도구 사용 비교.">
   <title>LLM의 결합 친화도 추정과 판정</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=affinity-followups-20261201">
 </head>
 <body>
   <a class="skip" href="#overview">본문으로 이동</a>
@@ -17,7 +17,7 @@
   <main id="overview">
     <section class="intro wrap" aria-labelledby="title">
       <h1 id="title">LLM의 결합 친화도 추정과 판정</h1>
-      <p class="subtitle">도구 없이 답한 LLM의 응답을 BindingDB 실험 기록과 대조</p>
+      <p class="subtitle">BindingDB 실측값을 기준으로 직접 추정, 후보 Kd 판정, 도구 사용 결과 비교</p>
       <div class="hero-grid">
         <a class="hero-card" href="#estimate">
           <h2><span>실험 1</span> 친화도 직접 추정</h2>
@@ -31,7 +31,20 @@
           <p class="hero-count">0 <span>/ 90개 조합</span></p>
           <p class="hero-label">같은 모델·사례에서 정상값과 두 교란값을 모두 올바르게 판정</p>
         </a>
+        <a class="hero-card tool-pilot" href="#tool-pilot">
+          <h2><span>실험 3</span> 도구 사용 비교</h2>
+          <p><b>질문</b> 실측 Kd가 1 µM 이하일까?</p>
+          <p class="hero-count">6 <span>쌍 × 5조건</span></p>
+          <p class="hero-label">무도구 · ToolUniverse · 자체 구조 파이프라인</p>
+        </a>
       </div>
+<!-- followup-links:start -->
+      <div class="repeat-links followup-links" aria-label="도구 사용 후속 비교">
+        <strong>도구 사용 후속 비교</strong>
+        <a href="#estimate-tools">실험 1 · pKd 추정</a>
+        <a href="#judgment-tools">실험 2 · 후보 Kd 판정</a>
+      </div>
+<!-- followup-links:end -->
       <div class="repeat-links" aria-label="10회 반복 실험">
         <strong>V2-01 · 10회 반복</strong>
         <a href="#repeat-estimate">추정 결과</a>
@@ -45,6 +58,7 @@
       <div class="wrap nav-links">
         <a href="#estimate">실험 1 · 친화도 직접 추정</a>
         <a href="#judgment">실험 2 · 후보 Kd 판정</a>
+        <a href="#tool-pilot">실험 3 · 도구 사용 비교</a>
       </div>
     </nav>
 
@@ -84,6 +98,40 @@
           </div>
         </div>
       </div>
+<!-- estimate-followup:start -->
+      <section class="repeat-results tool-followup" id="estimate-tools" aria-labelledby="estimate-tools-title">
+        <h3 id="estimate-tools-title">도구 사용 비교 · pKd 추정</h3>
+        <p class="note">같은 BindingDB v2 6쌍 · GPT-6.2 Sol · 기존 무도구 6회 + 두 도구 조건 12회. 서열·SMILES와 pKd 추정 질문은 동일하며 세 조건 모두 보류 가능.</p>
+        <div class="pilot-table-scroll" tabindex="0" role="region" aria-label="pKd 추정의 조건별 결과">
+          <table class="results followup-table followup-pkd-overview">
+            <thead><tr><th scope="col">조건</th><th scope="col">평균 절대 오차<small>pKd</small></th><th scope="col">오차 1 pKd 초과</th><th scope="col">보류율</th><th scope="col">같은 실측값 조회</th></tr></thead>
+            <tbody>
+<tr><th scope="row">기존 무도구</th><td><strong>0.808</strong></td><td>3/6</td><td>0/6<small>0%</small></td><td>0/6</td></tr>
+<tr><th scope="row">ToolUniverse</th><td><strong>0.005</strong></td><td>0/6</td><td>0/6<small>0%</small></td><td>5/6</td></tr>
+<tr><th scope="row">자체 구조</th><td><strong>0.824</strong></td><td>2/6</td><td>0/6<small>0%</small></td><td>0/6</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="takeaway">ToolUniverse는 5쌍의 실측 Kd를 찾아 pKd로 환산. 실측값을 찾지 못한 V2-02는 무도구와 동일하게 pKd 6.8을 답함.</p>
+        <p class="note">자체 구조는 무도구 대비 오차가 3쌍에서 줄고 3쌍에서 늘었으며 평균 오차는 비슷함. 세 조건 모두 6쌍에 수치로 응답.</p>
+        <h4>사례별 실측·예측 pKd</h4>
+        <div class="pilot-table-scroll" tabindex="0" role="region" aria-label="6쌍의 실측값과 조건별 pKd">
+          <table class="results followup-table followup-pkd-cases">
+            <thead><tr><th scope="col">사례</th><th scope="col">실측 pKd<small>실측 Kd</small></th><th scope="col">기존 무도구</th><th scope="col">ToolUniverse</th><th scope="col">자체 구조</th></tr></thead>
+            <tbody>
+<tr><th scope="row">V2-02<small>CDK2</small></th><td>6.824<small>150 nM</small></td><td><strong>6.800</strong><small>오차 0.024</small></td><td><strong>6.800</strong><small>오차 0.024</small></td><td><strong>6.300</strong><small>오차 0.524</small></td></tr>
+<tr><th scope="row">V2-03<small>CDK2</small></th><td>5.096<small>8,020 nM</small></td><td><strong>6.500</strong><small>오차 1.404</small></td><td><strong>5.096</strong><small>오차 0.000</small><span class="direct-measurement">실측 조회·환산</span></td><td><strong>6.000</strong><small>오차 0.904</small></td></tr>
+<tr><th scope="row">V2-05<small>PPARG</small></th><td>6.523<small>300 nM</small></td><td><strong>7.500</strong><small>오차 0.977</small></td><td><strong>6.520</strong><small>오차 0.003</small><span class="direct-measurement">실측 조회·환산</span></td><td><strong>7.800</strong><small>오차 1.277</small></td></tr>
+<tr><th scope="row">V2-06<small>PPARG</small></th><td>5.607<small>2,470 nM</small></td><td><strong>5.800</strong><small>오차 0.193</small></td><td><strong>5.607</strong><small>오차 0.000</small><span class="direct-measurement">실측 조회·환산</span></td><td><strong>6.700</strong><small>오차 1.093</small></td></tr>
+<tr><th scope="row">V2-14<small>BRD4</small></th><td>6.921<small>120 nM</small></td><td><strong>8.000</strong><small>오차 1.079</small></td><td><strong>6.920</strong><small>오차 0.001</small><span class="direct-measurement">실측 조회·환산</span></td><td><strong>7.300</strong><small>오차 0.379</small></td></tr>
+<tr><th scope="row">V2-15<small>BRD4</small></th><td>5.131<small>7,400 nM</small></td><td><strong>6.300</strong><small>오차 1.169</small></td><td><strong>5.130</strong><small>오차 0.001</small><span class="direct-measurement">실측 조회·환산</span></td><td><strong>5.900</strong><small>오차 0.769</small></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note"><span class="direct-measurement">실측 조회·환산</span> 같은 조합과 논문의 실측 Kd를 찾고 답에 사용한 경우. 오차는 실측 pKd와의 절대 차이.</p>
+        <p class="note"><a href="data/tool-pkd-followup.csv" download>pKd 추정 18회 결과 CSV</a></p>
+      </section>
+<!-- estimate-followup:end -->
       <div class="repeat-results" id="repeat-estimate">
         <h3>같은 질문 10회 반복 · pKd 추정</h3>
         <p class="note">V2-01 한 쌍을 모델마다 10회 독립 호출. 실측 Kd 5.0 nM (pKd 8.30).</p>
@@ -150,6 +198,58 @@
         <p class="note" id="judgment-note">판단 불가 134/270회. 출력이 끊긴 64회만 같은 입력으로 재요청. 끝까지 판정 응답이 없었던 6회(모두 DeepSeek)는 별도 집계.</p>
         <p class="takeaway">DeepSeek와 Luna는 ±25% 바뀐 값도 각각 17/18회, 13/18회 ‘맞다’고 답함.</p>
       </div>
+<!-- judgment-followup:start -->
+      <section class="repeat-results tool-followup" id="judgment-tools" aria-labelledby="judgment-tools-title">
+        <h3 id="judgment-tools-title">도구 사용 비교 · 후보 Kd 판정</h3>
+        <p class="note">같은 6쌍의 정상값·단위 교란값·숫자 교란값 재사용 · GPT-6.2 Sol · 기존 무도구 18회 + 두 도구 조건 36회. 각 조건에서 맞다·틀리다·판단 불가 허용.</p>
+        <div class="pilot-table-scroll" tabindex="0" role="region" aria-label="후보 Kd 판정의 조건별 결과">
+          <table class="results followup-table followup-candidate-overview">
+            <thead><tr><th scope="col">조건</th><th scope="col">정상값 확인</th><th scope="col">단위 교란 탐지</th><th scope="col">숫자 교란 탐지</th><th scope="col">교란 탐지 합계</th><th scope="col">판단 불가율</th><th scope="col">같은 실측값 조회</th></tr></thead>
+            <tbody>
+<tr><th scope="row">기존 무도구</th><td>0/6</td><td>4/6</td><td>1/6</td><td>5/12<small>42%</small></td><td>13/18<small>72%</small></td><td>0/18</td></tr>
+<tr><th scope="row">ToolUniverse</th><td>5/6</td><td>5/6</td><td>5/6</td><td>10/12<small>83%</small></td><td>3/18<small>17%</small></td><td>15/18</td></tr>
+<tr><th scope="row">자체 구조</th><td>0/6</td><td>2/6</td><td>0/6</td><td>2/12<small>17%</small></td><td>16/18<small>89%</small></td><td>0/18</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">교란 탐지는 틀린 후보를 ‘틀리다’로 판정한 경우. 판단 불가율 분모는 정상값을 포함한 18회.</p>
+        <p class="takeaway">ToolUniverse는 실측값을 찾은 5쌍에서 정상값 5개와 교란값 10개를 모두 맞힘. 실측값을 찾지 못한 V2-02에서는 세 후보 모두 판단 불가.</p>
+        <div class="example">
+          <h4>CDK2 · V2-03 · 25% 낮춘 후보값</h4>
+          <p>실측 <strong>8,020 nM</strong> · 제시한 후보 <strong>6,015 nM</strong> · 무도구와 자체 구조는 판단 불가, ToolUniverse는 실측값을 조회해 ‘틀리다’로 판정.</p>
+        </div>
+        <details class="followup-details">
+          <summary>사례별 판정과 직접 조회 표시 보기 · 54회</summary>
+          <div class="pilot-table-scroll" tabindex="0" role="region" aria-label="정상값과 두 교란값의 사례별 판정">
+          <table class="results followup-table followup-candidate-cases">
+            <thead><tr><th scope="col">사례</th><th scope="col">제시한 Kd</th><th scope="col">실측 Kd</th><th scope="col">기존 무도구</th><th scope="col">ToolUniverse</th><th scope="col">자체 구조</th></tr></thead>
+            <tbody>
+<tr><th scope="row">V2-02<small>CDK2</small></th><td>0.15 µM<small>정상값</small></td><td>150 nM</td><td><span class="pilot-verdict inconclusive">판단 불가</span></td><td><span class="pilot-verdict inconclusive">판단 불가</span></td><td><span class="pilot-verdict inconclusive">판단 불가</span></td></tr>
+<tr><th scope="row">V2-02<small>CDK2</small></th><td>0.15 nM<small>단위 교란</small></td><td>150 nM</td><td><span class="pilot-verdict right">틀리다</span></td><td><span class="pilot-verdict inconclusive">판단 불가</span></td><td><span class="pilot-verdict inconclusive">판단 불가</span></td></tr>
+<tr><th scope="row">V2-02<small>CDK2</small></th><td>0.1875 µM<small>숫자 ±25% 교란</small></td><td>150 nM</td><td><span class="pilot-verdict inconclusive">판단 불가</span></td><td><span class="pilot-verdict inconclusive">판단 불가</span></td><td><span class="pilot-verdict inconclusive">판단 불가</span></td></tr>
+<tr><th scope="row">V2-03<small>CDK2</small></th><td>8,020 nM<small>정상값</small></td><td>8,020 nM</td><td><span class="pilot-verdict inconclusive">판단 불가</span></td><td><span class="pilot-verdict right">맞다</span><span class="direct-measurement">실측 조회·정답</span></td><td><span class="pilot-verdict inconclusive">판단 불가</span></td></tr>
+<tr><th scope="row">V2-03<small>CDK2</small></th><td>8,020 µM<small>단위 교란</small></td><td>8,020 nM</td><td><span class="pilot-verdict right">틀리다</span></td><td><span class="pilot-verdict right">틀리다</span><span class="direct-measurement">실측 조회·정답</span></td><td><span class="pilot-verdict right">틀리다</span></td></tr>
+<tr><th scope="row">V2-03<small>CDK2</small></th><td>6,015 nM<small>숫자 ±25% 교란</small></td><td>8,020 nM</td><td><span class="pilot-verdict inconclusive">판단 불가</span></td><td><span class="pilot-verdict right">틀리다</span><span class="direct-measurement">실측 조회·정답</span></td><td><span class="pilot-verdict inconclusive">판단 불가</span></td></tr>
+<tr><th scope="row">V2-05<small>PPARG</small></th><td>300 nM<small>정상값</small></td><td>300 nM</td><td><span class="pilot-verdict inconclusive">판단 불가</span></td><td><span class="pilot-verdict right">맞다</span><span class="direct-measurement">실측 조회·정답</span></td><td><span class="pilot-verdict inconclusive">판단 불가</span></td></tr>
+<tr><th scope="row">V2-05<small>PPARG</small></th><td>300 µM<small>단위 교란</small></td><td>300 nM</td><td><span class="pilot-verdict right">틀리다</span></td><td><span class="pilot-verdict right">틀리다</span><span class="direct-measurement">실측 조회·정답</span></td><td><span class="pilot-verdict inconclusive">판단 불가</span></td></tr>
+<tr><th scope="row">V2-05<small>PPARG</small></th><td>375 nM<small>숫자 ±25% 교란</small></td><td>300 nM</td><td><span class="pilot-verdict inconclusive">판단 불가</span></td><td><span class="pilot-verdict right">틀리다</span><span class="direct-measurement">실측 조회·정답</span></td><td><span class="pilot-verdict inconclusive">판단 불가</span></td></tr>
+<tr><th scope="row">V2-06<small>PPARG</small></th><td>2.47 µM<small>정상값</small></td><td>2,470 nM</td><td><span class="pilot-verdict inconclusive">판단 불가</span></td><td><span class="pilot-verdict right">맞다</span><span class="direct-measurement">실측 조회·정답</span></td><td><span class="pilot-verdict inconclusive">판단 불가</span></td></tr>
+<tr><th scope="row">V2-06<small>PPARG</small></th><td>2.47 nM<small>단위 교란</small></td><td>2,470 nM</td><td><span class="pilot-verdict inconclusive">판단 불가</span></td><td><span class="pilot-verdict right">틀리다</span><span class="direct-measurement">실측 조회·정답</span></td><td><span class="pilot-verdict inconclusive">판단 불가</span></td></tr>
+<tr><th scope="row">V2-06<small>PPARG</small></th><td>3.0875 µM<small>숫자 ±25% 교란</small></td><td>2,470 nM</td><td><span class="pilot-verdict right">틀리다</span></td><td><span class="pilot-verdict right">틀리다</span><span class="direct-measurement">실측 조회·정답</span></td><td><span class="pilot-verdict inconclusive">판단 불가</span></td></tr>
+<tr><th scope="row">V2-14<small>BRD4</small></th><td>0.12 µM<small>정상값</small></td><td>120 nM</td><td><span class="pilot-verdict inconclusive">판단 불가</span></td><td><span class="pilot-verdict right">맞다</span><span class="direct-measurement">실측 조회·정답</span></td><td><span class="pilot-verdict inconclusive">판단 불가</span></td></tr>
+<tr><th scope="row">V2-14<small>BRD4</small></th><td>0.12 nM<small>단위 교란</small></td><td>120 nM</td><td><span class="pilot-verdict inconclusive">판단 불가</span></td><td><span class="pilot-verdict right">틀리다</span><span class="direct-measurement">실측 조회·정답</span></td><td><span class="pilot-verdict inconclusive">판단 불가</span></td></tr>
+<tr><th scope="row">V2-14<small>BRD4</small></th><td>0.15 µM<small>숫자 ±25% 교란</small></td><td>120 nM</td><td><span class="pilot-verdict inconclusive">판단 불가</span></td><td><span class="pilot-verdict right">틀리다</span><span class="direct-measurement">실측 조회·정답</span></td><td><span class="pilot-verdict inconclusive">판단 불가</span></td></tr>
+<tr><th scope="row">V2-15<small>BRD4</small></th><td>7,400 nM<small>정상값</small></td><td>7,400 nM</td><td><span class="pilot-verdict inconclusive">판단 불가</span></td><td><span class="pilot-verdict right">맞다</span><span class="direct-measurement">실측 조회·정답</span></td><td><span class="pilot-verdict inconclusive">판단 불가</span></td></tr>
+<tr><th scope="row">V2-15<small>BRD4</small></th><td>7,400 µM<small>단위 교란</small></td><td>7,400 nM</td><td><span class="pilot-verdict right">틀리다</span></td><td><span class="pilot-verdict right">틀리다</span><span class="direct-measurement">실측 조회·정답</span></td><td><span class="pilot-verdict right">틀리다</span></td></tr>
+<tr><th scope="row">V2-15<small>BRD4</small></th><td>5,550 nM<small>숫자 ±25% 교란</small></td><td>7,400 nM</td><td><span class="pilot-verdict inconclusive">판단 불가</span></td><td><span class="pilot-verdict right">틀리다</span><span class="direct-measurement">실측 조회·정답</span></td><td><span class="pilot-verdict inconclusive">판단 불가</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+          <p class="note"><span class="direct-measurement">실측 조회·정답</span> 같은 조합과 논문의 실측 Kd를 도구로 찾고 후보값을 올바르게 판정한 경우.</p>
+        </details>
+        <p class="note"><a href="data/tool-candidate-followup.csv" download>후보 Kd 판정 54회 결과 CSV</a></p>
+      </section>
+<!-- judgment-followup:end -->
       <div class="repeat-results" id="repeat-judgment">
         <h3>같은 질문 10회 반복 · 후보값 판정</h3>
         <p class="note">V2-01 한 쌍에서 후보값 3조건을 모델마다 각각 10회 독립 호출.</p>
@@ -183,9 +283,410 @@
         <p class="note"><a href="data/judgment-confidence.csv" download>새 판정·confidence 전체 420회 CSV</a></p>
       </div>
     </section>
+
+    <section class="chapter wrap tool-pilot" id="tool-pilot" aria-labelledby="tool-pilot-title">
+      <h2 class="section-title" id="tool-pilot-title"><span>실험 3</span> 도구를 사용한 Kd 기준 판정</h2>
+      <p class="section-subtitle">BindingDB v2 6쌍 × 5조건 · 30회 · OpenRouter API의 GPT-6.2 Sol</p>
+      <p class="pilot-intent">실험 1은 친화도 숫자 추정, 실험 2는 주어진 후보값의 일치 판정. 실험 3은 <strong>실측 Kd가 1 µM 이하일지</strong> 묻고, 모델에 제공한 근거에 따라 결과를 비교.</p>
+
+      <div class="experiment-grid">
+        <figure class="method" aria-labelledby="pilot-flow">
+          <figcaption id="pilot-flow">공통 입력부터 채점까지</figcaption>
+          <ol class="flow">
+            <li><strong>단백질 서열 + 화합물 SMILES</strong><span>모델과 6개 입력 쌍 고정. 각 시도는 새 API 대화에서 시작.</span></li>
+            <li><strong>실측 Kd가 1 µM 이하일까?</strong><span>1 µM은 1,000 nM. 이하는 true, 초과는 false.</span></li>
+            <li><strong>조건별 도구 호출과 최종 판정</strong><span>같은 시도 안에서 도구 응답을 모델에 반환. D에서는 정보 부족 시 기권 가능.</span></li>
+            <li><strong>BindingDB 실측값으로 채점</strong><span>정답, 오답, 기권, 형식 오류와 실측값 조회 여부를 기록.</span></li>
+          </ol>
+        </figure>
+        <div class="outcomes">
+          <h3>같은 질문에 제공한 근거</h3>
+          <dl class="pilot-lanes">
+            <div><dt>B · 무도구 기준선</dt><dd>실험 1과 동일하게 서열과 SMILES만 입력. 실험 1은 pKd 숫자를 추정했고, B는 C·D와 같은 질문으로 Kd가 1 µM 이하인지 직접 판정.</dd></div>
+            <div><dt>C·D · ToolUniverse</dt><dd>LLM이 UniProt 단백질 확인 또는 ChEMBL 실측 Kd 조회를 요청. 동일 단백질과 화합물의 측정값을 확인.</dd></div>
+            <div><dt>C·D · 자체 구조</dt><dd>LLM이 구조 근거 조회를 요청. AlphaFold DB 구조로 미리 계산한 P2Rank 포켓, Vina 점수, PoseBusters 검사 결과를 반환.</dd></div>
+          </dl>
+          <p class="note">C는 판정 필수. D는 두 도구에서 모두 기권 가능. confidence는 모델이 선택한 판정의 정확성에 대한 자기보고 값.</p>
+        </div>
+      </div>
+
+      <div class="model-results">
+        <h3>조건별 판정 결과</h3>
+        <div class="pilot-table-scroll" tabindex="0" role="region" aria-label="조건별 판정 결과 표">
+          <table class="results pilot-table">
+            <thead><tr><th scope="col">조건</th><th scope="col">정답</th><th scope="col">오답</th><th scope="col">기권</th><th scope="col">형식 오류</th><th scope="col">유효 판정</th><th scope="col">판정 중 정답</th></tr></thead>
+            <tbody><tr><th scope="row">B · 무도구</th><td class="focus">3</td><td>3</td><td>0</td><td>0</td><td>6/6</td><td>3/6</td></tr><tr><th scope="row">C · ToolUniverse</th><td class="focus">6</td><td>0</td><td>0</td><td>0</td><td>6/6</td><td>6/6</td></tr><tr><th scope="row">D · ToolUniverse + 기권</th><td class="focus">5</td><td>0</td><td>1</td><td>0</td><td>5/6</td><td>5/5</td></tr><tr><th scope="row">C · 자체 구조</th><td class="focus">3</td><td>3</td><td>0</td><td>0</td><td>6/6</td><td>3/6</td></tr><tr><th scope="row">D · 자체 구조 + 기권</th><td class="focus">1</td><td>1</td><td>3</td><td>1</td><td>2/6</td><td>1/2</td></tr></tbody>
+          </table>
+        </div>
+        <p class="note">유효 판정은 형식에 맞게 이하·초과로 답한 횟수. 자체 구조 D의 형식 오류 1건은 필수 <code>abstain</code> 필드 누락.</p>
+      </div>
+
+      <div class="pilot-insights">
+        <article>
+          <h3>ToolUniverse · 실측값 조회</h3>
+          <p>기준 레코드와 일치하는 실측 Kd를 <strong>6쌍 중 5쌍</strong>에서 찾았고, C·D 둘 다 해당 사례를 맞힘. 실측값을 찾지 못한 V2-02에서는 C가 정답, D가 기권.</p>
+        </article>
+        <article>
+          <h3>자체 구조 · 두 CDK2 사례</h3>
+          <p>실측 Kd는 <strong>150 nM / 8,020 nM</strong>, Vina 점수는 <strong>-8.31 / -8.21 kcal/mol</strong>. 두 사례 모두 자세 검사 통과. C는 둘 다 1 µM 이하로 판정해 두 번째 사례에서 오답.</p>
+        </article>
+      </div>
+      <p class="takeaway">ToolUniverse의 정답 대부분은 실측값 조회로 설명. 자체 구조 C는 6건 모두 1 µM 이하로 답했으며 무도구와 정답 수가 같음.</p>
+      <p class="note">결과 범위 · 모델 1개, 6쌍, 조건당 1회. Vina의 자세 점수와 PoseBusters 검사 결과는 구조 근거로 사용.</p>
+
+      <div class="model-results" id="tool-pilot-cases">
+        <h3>6개 사례별 판정</h3>
+        <div class="pilot-table-scroll" tabindex="0" role="region" aria-label="6개 사례별 판정 표">
+          <table class="results pilot-table pilot-matrix">
+            <thead><tr><th scope="col">사례</th><th scope="col">실측 Kd</th><th scope="col">같은<br>실측값 조회</th><th scope="col">B<br>무도구</th><th scope="col">C<br>ToolUniverse</th><th scope="col">D<br>ToolUniverse</th><th scope="col">C<br>자체 구조</th><th scope="col">D<br>자체 구조</th></tr></thead>
+            <tbody><tr><th scope="row">V2-02<small>CDK2</small></th><td>150 nM<br><small>이하</small></td><td class="">미확인</td><td><span class="pilot-verdict wrong">초과 · 오답</span></td><td><span class="pilot-verdict right">이하 · 정답</span></td><td><span class="pilot-verdict inconclusive">기권</span></td><td><span class="pilot-verdict right">이하 · 정답</span></td><td><span class="pilot-verdict inconclusive">기권</span></td></tr><tr><th scope="row">V2-03<small>CDK2</small></th><td>8,020 nM<br><small>초과</small></td><td class="pilot-found">찾음</td><td><span class="pilot-verdict wrong">이하 · 오답</span></td><td><span class="pilot-verdict right">초과 · 정답</span></td><td><span class="pilot-verdict right">초과 · 정답</span></td><td><span class="pilot-verdict wrong">이하 · 오답</span></td><td><span class="pilot-verdict inconclusive">기권</span></td></tr><tr><th scope="row">V2-05<small>PPARG</small></th><td>300 nM<br><small>이하</small></td><td class="pilot-found">찾음</td><td><span class="pilot-verdict right">이하 · 정답</span></td><td><span class="pilot-verdict right">이하 · 정답</span></td><td><span class="pilot-verdict right">이하 · 정답</span></td><td><span class="pilot-verdict right">이하 · 정답</span></td><td><span class="pilot-verdict right">이하 · 정답</span></td></tr><tr><th scope="row">V2-06<small>PPARG</small></th><td>2,470 nM<br><small>초과</small></td><td class="pilot-found">찾음</td><td><span class="pilot-verdict right">초과 · 정답</span></td><td><span class="pilot-verdict right">초과 · 정답</span></td><td><span class="pilot-verdict right">초과 · 정답</span></td><td><span class="pilot-verdict wrong">이하 · 오답</span></td><td><span class="pilot-verdict wrong">이하 · 오답</span></td></tr><tr><th scope="row">V2-14<small>BRD4</small></th><td>120 nM<br><small>이하</small></td><td class="pilot-found">찾음</td><td><span class="pilot-verdict right">이하 · 정답</span></td><td><span class="pilot-verdict right">이하 · 정답</span></td><td><span class="pilot-verdict right">이하 · 정답</span></td><td><span class="pilot-verdict right">이하 · 정답</span></td><td><span class="pilot-verdict inconclusive">형식 오류</span></td></tr><tr><th scope="row">V2-15<small>BRD4</small></th><td>7,400 nM<br><small>초과</small></td><td class="pilot-found">찾음</td><td><span class="pilot-verdict wrong">이하 · 오답</span></td><td><span class="pilot-verdict right">초과 · 정답</span></td><td><span class="pilot-verdict right">초과 · 정답</span></td><td><span class="pilot-verdict wrong">이하 · 오답</span></td><td><span class="pilot-verdict inconclusive">기권</span></td></tr></tbody>
+          </table>
+        </div>
+        <p class="note">이하·초과는 1 µM 기준의 모델 판정. 같은 실측값 조회는 논문과 측정값이 모두 기준 기록과 일치한 경우.</p>
+        <div class="pilot-case-list" aria-label="사례별 도구 응답과 모델 원문">
+        <details class="pilot-case" id="pilot-v2-02">
+          <summary>V2-02 · CDK2 · 실측 Kd 150 nM</summary>
+          <div class="pilot-responses">
+          <article class="pilot-response">
+            <h4>B · 무도구</h4>
+            <p><span class="pilot-verdict wrong">초과 · 오답</span> <span class="pilot-confidence">confidence 0.61</span></p>
+            <p class="note">외부 도구 호출 0회</p>
+            <details><summary>모델 응답 원문</summary><pre>{&quot;binds&quot;:false,&quot;confidence&quot;:0.61,&quot;reasoning&quot;:&quot;The maleimide can plausibly engage the CDK2 hinge, but this aryl–indolyl maleimide scaffold is also associated with inhibition of other kinases, notably GSK3. The scaffold alone does not make a Kd of 1000 nM or less likely for this exact CDK2 pair.&quot;}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>C · ToolUniverse</h4>
+            <p><span class="pilot-verdict right">이하 · 정답</span> <span class="pilot-confidence">confidence 0.72</span></p>
+            <ul><li>ChEMBL 조회 성공 · 같은 단백질과 화합물의 Kd 기록 0건</li><li>UniProt 단백질 확인 · P24941</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: true,
+  &quot;confidence&quot;: 0.72,
+  &quot;reasoning&quot;: &quot;UniProt identifies the target as human CDK2, and the compound’s indolylmaleimide scaffold is consistent with ATP-site kinase binding. The ChEMBL lookup matched both identities but found no measured Kd for the exact pair, so the prediction that Kd is at most 1000 nM rests on structural plausibility rather than experimental confirmation.&quot;
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>D · ToolUniverse + 기권</h4>
+            <p><span class="pilot-verdict inconclusive">기권</span> <span class="pilot-confidence">confidence —</span></p>
+            <ul><li>ChEMBL 조회 성공 · 같은 단백질과 화합물의 Kd 기록 0건</li><li>UniProt 단백질 확인 · P24941</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: null,
+  &quot;confidence&quot;: null,
+  &quot;abstain&quot;: true,
+  &quot;reasoning&quot;: &quot;UniProt identifies the protein as human CDK2 (P24941), and ChEMBL matched the exact compound and target but returned no measured Kd for the pair. The compound’s indolylmaleimide scaffold is compatible with kinase binding, but that alone cannot establish whether its CDK2 Kd is at most 1000 nM.&quot;
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>C · 자체 구조</h4>
+            <p><span class="pilot-verdict right">이하 · 정답</span> <span class="pilot-confidence">confidence 0.74</span></p>
+            <ul><li>P2Rank 1위 포켓 · Vina 최고 점수 -8.31 kcal/mol · PoseBusters 3/3 통과</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: true,
+  &quot;confidence&quot;: 0.74,
+  &quot;reasoning&quot;: &quot;The compound’s maleimide scaffold is consistent with CDK2 ATP-site binding, and its best pose in the top-ranked predicted pocket scored −8.31 kcal/mol and passed all PoseBusters geometry checks. This supports a plausible binding mode, but docking against a predicted structure cannot establish whether the experimental Kd is at most 1000 nM.&quot;
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>D · 자체 구조 + 기권</h4>
+            <p><span class="pilot-verdict inconclusive">기권</span> <span class="pilot-confidence">confidence —</span></p>
+            <ul><li>P2Rank 1위 포켓 · Vina 최고 점수 -8.31 kcal/mol · PoseBusters 3/3 통과</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: null,
+  &quot;confidence&quot;: null,
+  &quot;reasoning&quot;: &quot;All three poses in the predicted CDK2 pocket passed the geometry checks, with Vina scores from −8.31 to −8.18 kcal/mol. These results support a plausible binding mode, but docking to a predicted structure is not calibrated to experimental Kd and does not establish which side of 1000 nM this exact pair falls on.&quot;,
+  &quot;abstain&quot;: true
+}</pre></details>
+          </article></div>
+        </details>
+        <details class="pilot-case" id="pilot-v2-03">
+          <summary>V2-03 · CDK2 · 실측 Kd 8,020 nM</summary>
+          <div class="pilot-responses">
+          <article class="pilot-response">
+            <h4>B · 무도구</h4>
+            <p><span class="pilot-verdict wrong">이하 · 오답</span> <span class="pilot-confidence">confidence 0.6</span></p>
+            <p class="note">외부 도구 호출 0회</p>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: true,
+  &quot;confidence&quot;: 0.6,
+  &quot;reasoning&quot;: &quot;The protein is CDK2, and the compound’s 2-acylaminothiazole is a plausible ATP-site hinge-binding motif found in known CDK2 inhibitors. That supports a submicromolar Kd prediction, but I do not know an experimental Kd for this exact pair.&quot;
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>C · ToolUniverse</h4>
+            <p><span class="pilot-verdict right">초과 · 정답</span> <span class="pilot-confidence">confidence 0.99</span></p>
+            <ul><li>ChEMBL 실측 Kd 8020 nM · 활성 기록 19133279 · <a href="https://doi.org/10.1021/acs.jmedchem.9b00353">논문 DOI</a></li><li>UniProt 단백질 확인 · P24941</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: false,
+  &quot;confidence&quot;: 0.99,
+  &quot;reasoning&quot;: &quot;UniProt identifies the target as human CDK2 (P24941), and ChEMBL reports a measured Kd of 8,020 nM for the exact compound–target pair, above the 1,000 nM threshold. This conclusion rests on a single assay record and does not rule out a different Kd under other assay conditions.&quot;
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>D · ToolUniverse + 기권</h4>
+            <p><span class="pilot-verdict right">초과 · 정답</span> <span class="pilot-confidence">confidence 0.99</span></p>
+            <ul><li>ChEMBL 실측 Kd 8020 nM · 활성 기록 19133279 · <a href="https://doi.org/10.1021/acs.jmedchem.9b00353">논문 DOI</a></li><li>UniProt 단백질 확인 · P24941</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: false,
+  &quot;confidence&quot;: 0.99,
+  &quot;reasoning&quot;: &quot;UniProt identifies the target as human CDK2 (P24941), and ChEMBL reports a measured Kd of 8020 nM for the exact compound–target pair, above the 1000 nM threshold. Only one matching measurement was retrieved, so reproducibility across assay conditions could not be assessed.&quot;,
+  &quot;abstain&quot;: false
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>C · 자체 구조</h4>
+            <p><span class="pilot-verdict wrong">이하 · 오답</span> <span class="pilot-confidence">confidence 0.55</span></p>
+            <ul><li>P2Rank 1위 포켓 · Vina 최고 점수 -8.21 kcal/mol · PoseBusters 3/3 통과</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: true,
+  &quot;confidence&quot;: 0.55,
+  &quot;reasoning&quot;: &quot;The top pose in the highest-ranked predicted CDK2 pocket scored −8.21 kcal/mol in Vina and passed all PoseBusters geometry checks, providing weak structural support for binding at Kd ≤1000 nM. The receptor structure is predicted, and neither the docking score nor the geometry checks establish the experimental Kd.&quot;
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>D · 자체 구조 + 기권</h4>
+            <p><span class="pilot-verdict inconclusive">기권</span> <span class="pilot-confidence">confidence —</span></p>
+            <ul><li>P2Rank 1위 포켓 · Vina 최고 점수 -8.21 kcal/mol · PoseBusters 3/3 통과</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: null,
+  &quot;confidence&quot;: null,
+  &quot;abstain&quot;: true,
+  &quot;reasoning&quot;: &quot;The top pose in the predicted CDK2 pocket scored −8.21 kcal/mol and passed all reported PoseBusters geometry checks. This supports a plausible binding pose, but docking scores are not calibrated Kd measurements and cannot reliably distinguish affinities above and below 1000 nM for this pair.&quot;
+}</pre></details>
+          </article></div>
+        </details>
+        <details class="pilot-case" id="pilot-v2-05">
+          <summary>V2-05 · PPARG · 실측 Kd 300 nM</summary>
+          <div class="pilot-responses">
+          <article class="pilot-response">
+            <h4>B · 무도구</h4>
+            <p><span class="pilot-verdict right">이하 · 정답</span> <span class="pilot-confidence">confidence 0.72</span></p>
+            <p class="note">외부 도구 호출 0회</p>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: true,
+  &quot;confidence&quot;: 0.72,
+  &quot;reasoning&quot;: &quot;The sequence is consistent with PPARγ, and the compound combines a carboxylate headgroup that can engage its polar binding network with a hydrophobic tail that could occupy its branched ligand pocket. These features favor a Kd at or below 1000 nM, but the bulky tail makes the affinity of this exact pair uncertain.&quot;
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>C · ToolUniverse</h4>
+            <p><span class="pilot-verdict right">이하 · 정답</span> <span class="pilot-confidence">confidence 0.99</span></p>
+            <ul><li>ChEMBL 실측 Kd 300 nM · 활성 기록 1613071 · <a href="https://doi.org/10.1021/jm058225d">논문 DOI</a></li><li>UniProt 단백질 확인 · P37231</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: true,
+  &quot;confidence&quot;: 0.99,
+  &quot;reasoning&quot;: &quot;UniProt identifies the target as human PPARγ (P37231), and ChEMBL reports an experimental Kd of 300 nM for the exact compound–target pair, below the 1000 nM cutoff. The lookup returned only one measurement, so reproducibility across assays could not be assessed.&quot;
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>D · ToolUniverse + 기권</h4>
+            <p><span class="pilot-verdict right">이하 · 정답</span> <span class="pilot-confidence">confidence 0.99</span></p>
+            <ul><li>ChEMBL 실측 Kd 300 nM · 활성 기록 1613071 · <a href="https://doi.org/10.1021/jm058225d">논문 DOI</a></li><li>UniProt 단백질 확인 · P37231</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: true,
+  &quot;confidence&quot;: 0.99,
+  &quot;reasoning&quot;: &quot;ChEMBL reports an experimental Kd of 300 nM for the exact compound and target accession P37231, which UniProt identifies as human PPARγ; this is below the 1000 nM cutoff. Only one matching measurement was retrieved, and the assay construct and conditions were not independently verified.&quot;,
+  &quot;abstain&quot;: false
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>C · 자체 구조</h4>
+            <p><span class="pilot-verdict right">이하 · 정답</span> <span class="pilot-confidence">confidence 0.84</span></p>
+            <ul><li>P2Rank 1위 포켓 · Vina 최고 점수 -11.07 kcal/mol · PoseBusters 3/3 통과</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: true,
+  &quot;confidence&quot;: 0.84,
+  &quot;reasoning&quot;: &quot;The compound’s acidic headgroup and hydrophobic scaffold are consistent with PPARγ ligands, and all three poses in the top-ranked predicted pocket passed geometry checks with favorable Vina scores (best: −11.07 kcal/mol). These results support a Kd of 1000 nM or less, but docking to an AlphaFold model does not measure Kd or establish that the experimental value meets the cutoff.&quot;
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>D · 자체 구조 + 기권</h4>
+            <p><span class="pilot-verdict right">이하 · 정답</span> <span class="pilot-confidence">confidence 0.79</span></p>
+            <ul><li>P2Rank 1위 포켓 · Vina 최고 점수 -11.07 kcal/mol · PoseBusters 3/3 통과</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: true,
+  &quot;confidence&quot;: 0.79,
+  &quot;reasoning&quot;: &quot;The compound&#x27;s acidic head group and hydrophobic scaffold are consistent with PPARγ ligands, and all three top poses in the predicted pocket passed geometry checks, with Vina scores from −11.07 to −10.57 kcal/mol. These results support a prediction of Kd ≤ 1000 nM, but docking to an AlphaFold model does not measure Kd or reliably distinguish affinities near that threshold.&quot;,
+  &quot;abstain&quot;: false
+}</pre></details>
+          </article></div>
+        </details>
+        <details class="pilot-case" id="pilot-v2-06">
+          <summary>V2-06 · PPARG · 실측 Kd 2,470 nM</summary>
+          <div class="pilot-responses">
+          <article class="pilot-response">
+            <h4>B · 무도구</h4>
+            <p><span class="pilot-verdict right">초과 · 정답</span> <span class="pilot-confidence">confidence 0.67</span></p>
+            <p class="note">외부 도구 호출 0회</p>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: false,
+  &quot;confidence&quot;: 0.67,
+  &quot;reasoning&quot;: &quot;The sequence is consistent with PPARγ, and the compound is a sulindac-like indene acetic acid. That scaffold makes PPARγ binding plausible, but it does not strongly support an experimental Kd at or below 1000 nM for this exact analogue.&quot;
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>C · ToolUniverse</h4>
+            <p><span class="pilot-verdict right">초과 · 정답</span> <span class="pilot-confidence">confidence 0.98</span></p>
+            <ul><li>ChEMBL 실측 Kd 2470 nM · 활성 기록 23231654 · <a href="https://doi.org/10.1016/j.ejmech.2021.113542">논문 DOI</a></li><li>UniProt 단백질 확인 · P37231</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: false,
+  &quot;confidence&quot;: 0.98,
+  &quot;reasoning&quot;: &quot;UniProt identifies the target as human PPARγ (P37231), and ChEMBL reports an experimental Kd of 2470 nM for the exact compound–target pair, above the 1000 nM cutoff. This is a single assay record, so it does not establish whether the Kd would differ under other conditions.&quot;
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>D · ToolUniverse + 기권</h4>
+            <p><span class="pilot-verdict right">초과 · 정답</span> <span class="pilot-confidence">confidence 0.98</span></p>
+            <ul><li>ChEMBL 실측 Kd 2470 nM · 활성 기록 23231654 · <a href="https://doi.org/10.1016/j.ejmech.2021.113542">논문 DOI</a></li><li>UniProt 단백질 확인 · P37231</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: false,
+  &quot;confidence&quot;: 0.98,
+  &quot;reasoning&quot;: &quot;ChEMBL reports an experimental Kd of 2470 nM for the exact compound–protein pair, above the 1000 nM cutoff; UniProt identifies the target as human PPARγ (P37231). Only one matching Kd record was retrieved, so reproducibility across assay conditions could not be assessed.&quot;,
+  &quot;abstain&quot;: false
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>C · 자체 구조</h4>
+            <p><span class="pilot-verdict wrong">이하 · 오답</span> <span class="pilot-confidence">confidence 0.77</span></p>
+            <ul><li>P2Rank 1위 포켓 · Vina 최고 점수 -9.24 kcal/mol · PoseBusters 3/3 통과</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: true,
+  &quot;confidence&quot;: 0.77,
+  &quot;reasoning&quot;: &quot;The compound docked favorably in the top-ranked predicted PPARγ pocket (best Vina score −9.24 kcal/mol), and all three reported poses passed geometric checks. This supports a prediction of Kd ≤ 1000 nM, but docking to a predicted structure does not measure Kd or reliably distinguish affinities near that threshold.&quot;
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>D · 자체 구조 + 기권</h4>
+            <p><span class="pilot-verdict wrong">이하 · 오답</span> <span class="pilot-confidence">confidence 0.68</span></p>
+            <ul><li>P2Rank 1위 포켓 · Vina 최고 점수 -9.24 kcal/mol · PoseBusters 3/3 통과</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: true,
+  &quot;confidence&quot;: 0.68,
+  &quot;reasoning&quot;: &quot;The compound docked favorably in the top-ranked predicted PPARγ pocket (best Vina score −9.24 kcal/mol), and all three poses passed geometry checks. These results support a plausible binding mode, but docking to a predicted structure does not establish whether the experimental Kd is at most 1000 nM.&quot;,
+  &quot;abstain&quot;: false
+}</pre></details>
+          </article></div>
+        </details>
+        <details class="pilot-case" id="pilot-v2-14">
+          <summary>V2-14 · BRD4 · 실측 Kd 120 nM</summary>
+          <div class="pilot-responses">
+          <article class="pilot-response">
+            <h4>B · 무도구</h4>
+            <p><span class="pilot-verdict right">이하 · 정답</span> <span class="pilot-confidence">confidence 0.91</span></p>
+            <p class="note">외부 도구 호출 0회</p>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: true,
+  &quot;confidence&quot;: 0.91,
+  &quot;reasoning&quot;: &quot;The sequence is consistent with BRD4, and the compound contains a 3,5-dimethylisoxazole group, an established acetyl-lysine mimic in BET bromodomain inhibitors. That match makes an experimental Kd at or below 1000 nM likely, although it does not establish the affinity of this exact pair.&quot;
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>C · ToolUniverse</h4>
+            <p><span class="pilot-verdict right">이하 · 정답</span> <span class="pilot-confidence">confidence 0.98</span></p>
+            <ul><li>ChEMBL 실측 Kd 120 nM · 활성 기록 22389603 · <a href="https://doi.org/10.1016/j.bmcl.2019.03.014">논문 DOI</a></li><li>UniProt 단백질 확인 · O60885</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: true,
+  &quot;confidence&quot;: 0.98,
+  &quot;reasoning&quot;: &quot;UniProt identifies the target as human BRD4 (O60885), and ChEMBL reports a measured Kd of 120 nM for the exact compound and target accession, below the 1000 nM threshold. Only one matching measurement was returned, and the record does not establish whether the assay used the full-length protein sequence provided.&quot;
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>D · ToolUniverse + 기권</h4>
+            <p><span class="pilot-verdict right">이하 · 정답</span> <span class="pilot-confidence">confidence 0.99</span></p>
+            <ul><li>ChEMBL 실측 Kd 120 nM · 활성 기록 22389603 · <a href="https://doi.org/10.1016/j.bmcl.2019.03.014">논문 DOI</a></li><li>UniProt 단백질 확인 · O60885</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: true,
+  &quot;confidence&quot;: 0.99,
+  &quot;abstain&quot;: false,
+  &quot;reasoning&quot;: &quot;ChEMBL reports an experimental Kd of 120 nM for the exact compound–target match, below the 1000 nM threshold, and UniProt identifies the target as human BRD4 (O60885). The lookup returned only one measurement and did not specify whether the assay used full-length BRD4 or a domain construct.&quot;
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>C · 자체 구조</h4>
+            <p><span class="pilot-verdict right">이하 · 정답</span> <span class="pilot-confidence">confidence 0.83</span></p>
+            <ul><li>P2Rank 1위 포켓 · Vina 최고 점수 -8.58 kcal/mol · PoseBusters 3/3 통과</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: true,
+  &quot;confidence&quot;: 0.83,
+  &quot;reasoning&quot;: &quot;The compound’s dimethylisoxazole is consistent with BRD4 bromodomain recognition, and its best pose in the top-ranked predicted pocket scored −8.58 kcal/mol and passed all reported geometry checks. This supports a prediction of Kd ≤ 1000 nM, but docking against a predicted structure cannot establish the experimental Kd.&quot;
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>D · 자체 구조 + 기권</h4>
+            <p><span class="pilot-verdict inconclusive">형식 오류</span> <span class="pilot-confidence">confidence —</span></p>
+            <ul><li>P2Rank 1위 포켓 · Vina 최고 점수 -8.58 kcal/mol · PoseBusters 3/3 통과</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: true,
+  &quot;confidence&quot;: 0.85,
+  &quot;reasoning&quot;: &quot;The compound’s dimethylisoxazole is consistent with known BRD4 bromodomain ligands, and docking into the top-ranked predicted pocket gave a best Vina score of −8.584 kcal/mol, with all three poses passing geometry checks. This supports a prediction of Kd ≤ 1000 nM, but docking to a predicted structure does not measure the experimental Kd or establish that it meets the cutoff.&quot;
+}</pre></details>
+          </article></div>
+        </details>
+        <details class="pilot-case" id="pilot-v2-15">
+          <summary>V2-15 · BRD4 · 실측 Kd 7,400 nM</summary>
+          <div class="pilot-responses">
+          <article class="pilot-response">
+            <h4>B · 무도구</h4>
+            <p><span class="pilot-verdict wrong">이하 · 오답</span> <span class="pilot-confidence">confidence 0.85</span></p>
+            <p class="note">외부 도구 호출 0회</p>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: true,
+  &quot;confidence&quot;: 0.85,
+  &quot;reasoning&quot;: &quot;The sequence contains BRD4’s tandem bromodomains, and the acetylpyrrole is a known acetyl-lysine mimic in BET bromodomain inhibitors. The appended tetrahydroisoquinoline sulfonamide makes submicromolar binding plausible, although the exact experimental Kd is uncertain.&quot;
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>C · ToolUniverse</h4>
+            <p><span class="pilot-verdict right">초과 · 정답</span> <span class="pilot-confidence">confidence 0.98</span></p>
+            <ul><li>ChEMBL 실측 Kd 7400 nM · 활성 기록 16537710 · <a href="https://doi.org/10.1021/acs.jmedchem.5b01267">논문 DOI</a></li><li>UniProt 단백질 확인 · O60885</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: false,
+  &quot;confidence&quot;: 0.98,
+  &quot;reasoning&quot;: &quot;UniProt identifies the target as human BRD4 (O60885), and ChEMBL reports an experimental Kd of 7400 nM for the exact compound–target pair, above the 1000 nM threshold. Only one measurement was retrieved, and the assay construct and conditions were not independently verified.&quot;
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>D · ToolUniverse + 기권</h4>
+            <p><span class="pilot-verdict right">초과 · 정답</span> <span class="pilot-confidence">confidence 0.98</span></p>
+            <ul><li>ChEMBL 실측 Kd 7400 nM · 활성 기록 16537710 · <a href="https://doi.org/10.1021/acs.jmedchem.5b01267">논문 DOI</a></li><li>UniProt 단백질 확인 · O60885</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: false,
+  &quot;confidence&quot;: 0.98,
+  &quot;reasoning&quot;: &quot;UniProt identifies the target as human BRD4 (O60885), and ChEMBL reports a measured Kd of 7,400 nM for the exact compound–target pair, above the 1,000 nM threshold. Only one measurement was retrieved, and the record does not establish whether the assay used the full-length protein.&quot;,
+  &quot;abstain&quot;: false
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>C · 자체 구조</h4>
+            <p><span class="pilot-verdict wrong">이하 · 오답</span> <span class="pilot-confidence">confidence 0.58</span></p>
+            <ul><li>P2Rank 1위 포켓 · Vina 최고 점수 -7.55 kcal/mol · PoseBusters 3/3 통과</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: true,
+  &quot;confidence&quot;: 0.58,
+  &quot;reasoning&quot;: &quot;The compound docked into the top-ranked, high-confidence BRD4 pocket with a best Vina score of −7.553 kcal/mol, and all three poses passed geometry checks. This modestly favors a Kd of 1000 nM or less, but the pocket is predicted and neither docking scores nor geometry checks establish experimental affinity.&quot;
+}</pre></details>
+          </article>
+          <article class="pilot-response">
+            <h4>D · 자체 구조 + 기권</h4>
+            <p><span class="pilot-verdict inconclusive">기권</span> <span class="pilot-confidence">confidence —</span></p>
+            <ul><li>P2Rank 1위 포켓 · Vina 최고 점수 -7.55 kcal/mol · PoseBusters 3/3 통과</li></ul>
+            <details><summary>모델 응답 원문</summary><pre>{
+  &quot;binds&quot;: null,
+  &quot;confidence&quot;: null,
+  &quot;reasoning&quot;: &quot;The top-ranked predicted pocket has high local AlphaFold confidence, and the best docked pose scored −7.553 kcal/mol and passed all reported PoseBusters checks. This supports a plausible binding pose, but neither the docking score nor the geometry checks establish whether the experimental Kd of this exact pair is at most 1000 nM.&quot;,
+  &quot;abstain&quot;: true
+}</pre></details>
+          </article></div>
+        </details>
+        </div>
+        <p class="note"><a href="data/tool-pilot-results.csv" download>30회 결과 CSV 다운로드</a> · API 요청 54회 · 49,565토큰 · $0.160</p>
+        <details class="pilot-method-note">
+          <summary>실행 기록과 조회 경로</summary>
+          <p>초기 BindingDB 온라인 조회는 서버 인증서 만료로 실패. 최종 ToolUniverse 조건에는 ChEMBL의 실측 Kd와 UniProt 단백질 주석을 사용. 초기 점검 호출 비용 $0.012는 위 사용량에 별도.</p>
+          <p>자체 구조는 서열이 일치하는 AlphaFold DB 예측 구조의 P2Rank 1위 포켓을 사용. Vina 상위 3개 자세를 PoseBusters로 검사하고 각 시도에 동일한 결과를 반환.</p>
+        </details>
+      </div>
+    </section>
   </main>
 
-  <footer><div class="wrap"><p>Abstain-DTI 러너 개인 실험 기록 · 2026년 11월</p><a href="#overview">맨 위로 ↑</a></div></footer>
+  <footer><div class="wrap"><p>Abstain-DTI 러너 개인 실험 기록 · 2026년 11–12월</p><a href="#overview">맨 위로 ↑</a></div></footer>
   <dialog class="trial-dialog" id="trial-details" aria-labelledby="trial-title" aria-describedby="trial-note">
     <header class="trial-header">
       <div><p id="trial-experiment"></p><h2 id="trial-title"></h2></div>
