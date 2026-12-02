@@ -33,9 +33,31 @@
     });
     cancelAnimationFrame(pendingScroll);
     if (panel) {
-      pendingScroll = requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+      pendingScroll = requestAnimationFrame(() => {
+        if (target === panel) {
+          window.scrollTo(0, 0);
+        } else {
+          target.scrollIntoView({ block: 'start' });
+        }
+      });
     }
   }
+
+  function activate(tab) {
+    if (location.hash !== tab.hash) {
+      // Keep a shareable tab URL without the browser's fragment jump.
+      history.pushState(null, '', tab.hash);
+    }
+    update();
+  }
+
+  tabList.addEventListener('click', event => {
+    const tab = event.target.closest('[role="tab"]');
+    if (!tabs.includes(tab) || event.defaultPrevented || event.button !== 0
+      || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    activate(tab);
+  });
 
   tabList.addEventListener('keydown', event => {
     const index = tabs.indexOf(event.target);
@@ -48,7 +70,7 @@
     if (next === undefined) return;
     event.preventDefault();
     tabs[next].focus({ preventScroll: true });
-    location.hash = tabs[next].hash;
+    activate(tabs[next]);
   });
   window.addEventListener('hashchange', update);
   update();

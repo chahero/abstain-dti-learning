@@ -282,7 +282,7 @@ footer .wrap { min-height: 64px; display: flex; justify-content: space-between; 
 .tabbed-intro { padding-block: clamp(23px, 3.8vw, 48px) 20px; }
 .experiment-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 7px;
   padding: 7px 0;
 }
@@ -326,4 +326,142 @@ footer .wrap { min-height: 64px; display: flex; justify-content: space-between; 
 @media print {
   [data-experiment-panel][hidden] { display: block; }
   .panel-links { display: none; }
+}
+
+/* Shared question, input and evidence layout across experiments. */
+.comparison-setup h4 {
+  margin: 14px 0 7px;
+  font-size: .94rem;
+}
+.comparison-prompt, .comparison-evidence, .lookup-outcomes {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.comparison-prompt {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 10px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: var(--tone);
+}
+.comparison-prompt dt, .comparison-evidence dt, .lookup-outcomes dt {
+  color: var(--accent);
+  font-size: .82rem;
+  font-weight: 750;
+}
+.comparison-prompt dd, .comparison-evidence dd, .lookup-outcomes dd {
+  margin: 1px 0 0;
+  font-size: .86rem;
+}
+.comparison-prompt dd { font-weight: 650; }
+.comparison-evidence { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.comparison-evidence > div, .lookup-outcomes > div {
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+}
+.lookup-outcomes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: 12px;
+}
+.lookup-outcomes > div:first-child { border-color: var(--edge); background: var(--tone); }
+.lookup-outcomes > div:last-child dt { color: var(--subtle); }
+.missing-measurement {
+  display: table;
+  margin: 3px auto 0;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: #edf0f2;
+  color: #46535d;
+  font-size: .72rem;
+  font-weight: 700;
+}
+#judgment-baseline h5 { margin-top: 12px; font-size: .96rem; }
+#judgment-baseline .model-results { margin-top: 14px; }
+@media (max-width: 620px) {
+  .comparison-prompt, .comparison-evidence, .lookup-outcomes { grid-template-columns: 1fr; }
+}
+
+/* Area navigation and panels within the three experiment tabs. */
+.experiment-area-nav {
+  gap: 6px;
+  margin-top: 13px;
+}
+.experiment-area-nav a {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: none;
+}
+.experiment-area-nav a:hover,
+.experiment-area-nav a:focus-visible {
+  border-color: var(--accent);
+  background: var(--tone);
+}
+.experiment-area {
+  min-width: 0;
+  margin-top: 16px;
+  padding: clamp(13px, 2vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+}
+.experiment-comparison { border-top: 2px solid var(--accent); }
+.experiment-area-title {
+  margin: 0 0 10px;
+  font-size: 1.18rem;
+  line-height: 1.35;
+}
+.experiment-record-nav { margin: 0 0 16px; }
+.experiment-record-title {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+}
+.experiment-records .pilot-table-scroll { margin-top: 8px; }
+.experiment-records .repeat-results { margin-top: 20px; padding-top: 15px; }
+.experiment-records .followup-details { margin-top: 6px; }
+@media print {
+  .experiment-area { margin-top: 8px; padding: 0; border: 0; }
+}
+
+/* Follow-up results with measured Kd hidden from the model. */
+.existing-comparison-title, .masked-comparison h4 {
+  margin: 0 0 5px;
+  font-size: 1rem;
+}
+.masked-comparison {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--edge);
+}
+.masked-table { min-width: 550px; }
+.masked-table th:first-child { width: 29%; }
+.masked-record {
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.masked-record td small { display: block; }
+
+.repeat-method { margin-bottom: 9px; }
+.latest-repeat { padding: 12px 0 16px; margin-bottom: 14px; border-bottom: 1px solid var(--edge); }
+.latest-repeat h4 { margin: 0 0 8px; font-size: 1rem; }
+.repeat-result-table { min-width: 620px; }
+.repeat-result-table th:first-child { width: 24%; }
+.repeat-result-table td small { display: block; color: var(--subtle); }
+.repeat-trials { min-width: 460px; }
+.repeat-trials th:first-child { width: 12%; }
+.repeat-records { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.repeat-case { padding: 6px 0; }
+.repeat-run-group { margin: 7px 0 7px 10px; padding-left: 10px; border-left: 1px solid var(--edge); }
+.repeat-run-group > summary { cursor: pointer; color: var(--accent); font-size: .85rem; }
+.repeat-run-group .pilot-table-scroll { margin: 5px 0 10px; }
+@media (max-width: 720px) {
+  html { scroll-padding-top: 158px; }
+  .experiment-tabs a:last-child { grid-column: 1 / -1; }
 }
