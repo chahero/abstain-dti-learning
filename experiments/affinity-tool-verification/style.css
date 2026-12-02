@@ -465,3 +465,11 @@ footer .wrap { min-height: 64px; display: flex; justify-content: space-between; 
   html { scroll-padding-top: 158px; }
   .experiment-tabs a:last-child { grid-column: 1 / -1; }
 }
+
+.site-head .wrap { justify-content: space-between; gap: 14px; }
+.archive-link { color: var(--accent); font-size: .86rem; text-underline-offset: 3px; }
+.early-archive .chapter { padding-top: 26px; }
+.early-archive .repeat-results > h3 { margin-bottom: 8px; }
+@media print {
+  .early-archive .chapter { padding-top: 15px; }
+}
