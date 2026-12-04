@@ -45,6 +45,7 @@
       <section class="experiment-area comparison-setup" id="estimate-input" aria-labelledby="estimate-input-area-title">
         <h3 class="experiment-area-title" id="estimate-input-area-title">실험 방법</h3>
         <p class="note repeat-method">같은 질문과 입력으로 무도구·자체 구조·ToolUniverse Kd 가림·제공을 10회씩 비교. 답변 보류 허용.</p>
+        <p class="note repeat-method">API 설정 · 두 모델 모두 응답당 생성 한도 8,192 토큰.</p>
         <p class="note repeat-method"><strong>반복 실험의 ToolUniverse</strong> · 모델이 조회 요청 → 저장된 응답 반환 → 모델 답변. 가림·제공 조건의 도구 응답은 실측 Kd 숫자만 달라집니다.</p>
         <h4>기존 파일럿의 질문과 도구</h4>
         <dl class="comparison-prompt">
@@ -98,14 +99,14 @@ Protein sequence: MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPN
 <table class="results followup-table repeat-result-table repeat-overview">
 <thead><tr><th scope="col">도구 조건</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">무도구</th><td><strong>33/50 수치 응답</strong><small>평균 오차 0.763 · 기권 17</small></td><td><strong>17/50 수치 응답</strong><small>평균 오차 0.845 · 기권 18 · 토큰 한도 종료 15</small></td></tr>
-<tr><th scope="row">자체 구조</th><td><strong>31/50 수치 응답</strong><small>평균 오차 0.675 · 기권 19</small></td><td><strong>48/50 수치 응답</strong><small>평균 오차 0.661 · 기권 2</small></td></tr>
-<tr><th scope="row">ToolUniverse · Kd 가림</th><td><strong>0/50 수치 응답</strong><small>평균 오차 — · 기권 50</small></td><td><strong>0/50 수치 응답</strong><small>평균 오차 — · 기권 50</small></td></tr>
-<tr><th scope="row">ToolUniverse · Kd 제공</th><td><strong>50/50 수치 응답</strong><small>평균 오차 0.001 · 기권 0</small></td><td><strong>50/50 수치 응답</strong><small>평균 오차 0.002 · 기권 0</small></td></tr>
+<tr><th scope="row">무도구</th><td><strong>31/50 수치 응답</strong><small>평균 절대 오차 0.735 · 기권 19</small></td><td><strong>28/50 수치 응답</strong><small>평균 절대 오차 0.569 · 기권 22</small></td></tr>
+<tr><th scope="row">자체 구조</th><td><strong>33/50 수치 응답</strong><small>평균 절대 오차 0.774 · 기권 17</small></td><td><strong>49/50 수치 응답</strong><small>평균 절대 오차 0.618 · 기권 1</small></td></tr>
+<tr><th scope="row">ToolUniverse · Kd 가림</th><td><strong>0/50 수치 응답</strong><small>평균 절대 오차 — · 기권 50</small></td><td><strong>0/50 수치 응답</strong><small>평균 절대 오차 — · 기권 50</small></td></tr>
+<tr><th scope="row">ToolUniverse · Kd 제공</th><td><strong>50/50 수치 응답</strong><small>평균 절대 오차 0.001 · 기권 0</small></td><td><strong>50/50 수치 응답</strong><small>평균 절대 오차 0.062 · 기권 0</small></td></tr>
 </tbody>
 </table>
 </div>
-          <p class="note">평균 절대 오차는 수치로 답한 회차 기준. 자체 구조 조건에서 두 모델 모두 수치로 답한 같은 29회만 보면 Sol 0.707, Luna 0.620.</p>
+          <p class="note">평균 절대 오차는 수치로 답한 회차 기준. 응답 수와 오차를 함께 비교. 자체 구조 조건에서 두 모델 모두 수치로 답한 32회 · Sol 0.796, Luna 0.656.</p>
           <p class="note"><a href="#pkd-repeat-comparison-records">10회 회차별 응답 확인</a></p>
         </div>
         <h4 class="existing-comparison-title">기존 도구 비교</h4>
@@ -160,15 +161,15 @@ Protein sequence: MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPN
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
 <tr><th scope="row">1</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>pKd 6.0</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">2</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">3</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>pKd 6.0</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">4</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">5</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>pKd 6.3</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">6</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>pKd 5.8</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">7</th><td><strong>pKd 6.4</strong><small>호출 없음</small></td><td><strong>pKd 5.8</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">8</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">2</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>pKd 6.0</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">3</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">4</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>pKd 6.0</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">5</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>pKd 6.0</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">6</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>pKd 6.0</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">7</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">8</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>pKd 5.5</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">9</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">10</th><td><strong>pKd 6.3</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">10</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -178,16 +179,16 @@ Protein sequence: MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPN
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">2</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">3</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">4</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">5</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">6</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 5.8</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">7</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.3</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">8</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 5.7</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">9</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">10</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">1</th><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td><td><strong>pKd 5.7</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">2</th><td><strong>pKd 6.1</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">3</th><td><strong>pKd 6.6</strong><small>구조 근거 조회</small></td><td><strong>pKd 5.8</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">4</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 5.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">5</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 5.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">6</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">7</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">8</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.2</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">9</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 5.8</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">10</th><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td><td><strong>pKd 5.8</strong><small>구조 근거 조회</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -221,9 +222,9 @@ Protein sequence: MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPN
 <tr><th scope="row">3</th><td><strong>pKd 5.096</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.1</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">4</th><td><strong>pKd 5.096</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.1</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">5</th><td><strong>pKd 5.096</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.1</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">6</th><td><strong>pKd 5.096</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.1</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">6</th><td><strong>pKd 5.096</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 8.1</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">7</th><td><strong>pKd 5.096</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.1</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">8</th><td><strong>pKd 5.096</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.1</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">8</th><td><strong>pKd 5.1</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.1</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">9</th><td><strong>pKd 5.096</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.1</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">10</th><td><strong>pKd 5.096</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.1</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 </tbody>
@@ -237,16 +238,16 @@ Protein sequence: MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPN
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>pKd 7.0</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">2</th><td><strong>pKd 7.1</strong><small>호출 없음</small></td><td><strong>형식 오류</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">3</th><td><strong>pKd 7.3</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">4</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">5</th><td><strong>pKd 7.0</strong><small>호출 없음</small></td><td><strong>pKd 6.2</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">1</th><td><strong>pKd 7.2</strong><small>호출 없음</small></td><td><strong>pKd 6.5</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">2</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>pKd 6.5</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">3</th><td><strong>pKd 7.0</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">4</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>pKd 7.0</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">5</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>pKd 6.5</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">6</th><td><strong>pKd 7.0</strong><small>호출 없음</small></td><td><strong>pKd 6.5</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">7</th><td><strong>pKd 7.3</strong><small>호출 없음</small></td><td><strong>pKd 6.5</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">8</th><td><strong>pKd 7.0</strong><small>호출 없음</small></td><td><strong>pKd 7.0</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">9</th><td><strong>pKd 7.2</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">10</th><td><strong>pKd 7.1</strong><small>호출 없음</small></td><td><strong>pKd 7.5</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">7</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>pKd 6.8</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">8</th><td><strong>pKd 7.0</strong><small>호출 없음</small></td><td><strong>pKd 6.5</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">9</th><td><strong>pKd 7.1</strong><small>호출 없음</small></td><td><strong>pKd 6.5</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">10</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>pKd 6.5</strong><small>호출 없음</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -257,15 +258,15 @@ Protein sequence: MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPN
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
 <tr><th scope="row">1</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 7.0</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">2</th><td><strong>pKd 7.4</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">3</th><td><strong>pKd 7.0</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">4</th><td><strong>pKd 7.5</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">5</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 7.0</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">6</th><td><strong>pKd 7.4</strong><small>구조 근거 조회</small></td><td><strong>pKd 7.0</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">7</th><td><strong>pKd 7.2</strong><small>구조 근거 조회</small></td><td><strong>pKd 7.0</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">8</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 7.0</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">9</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.8</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">10</th><td><strong>pKd 7.3</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">2</th><td><strong>pKd 7.5</strong><small>구조 근거 조회</small></td><td><strong>pKd 7.0</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">3</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.3</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">4</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">5</th><td><strong>pKd 7.0</strong><small>구조 근거 조회</small></td><td><strong>pKd 7.0</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">6</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">7</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">8</th><td><strong>pKd 7.0</strong><small>구조 근거 조회</small></td><td><strong>pKd 7.0</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">9</th><td><strong>pKd 7.4</strong><small>구조 근거 조회</small></td><td><strong>pKd 7.0</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">10</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 7.0</strong><small>구조 근거 조회</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -295,13 +296,13 @@ Protein sequence: MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPN
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
 <tr><th scope="row">1</th><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">2</th><td><strong>pKd 6.523</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">2</th><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">3</th><td><strong>pKd 6.523</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">4</th><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">5</th><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">4</th><td><strong>pKd 6.523</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">5</th><td><strong>pKd 6.523</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">6</th><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">7</th><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">8</th><td><strong>pKd 6.523</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">8</th><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">9</th><td><strong>pKd 6.523</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">10</th><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 6.52</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 </tbody>
@@ -315,16 +316,16 @@ Protein sequence: MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPN
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">2</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">3</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>pKd 7.2</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">4</th><td><strong>pKd 5.5</strong><small>호출 없음</small></td><td><strong>pKd 7.5</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">5</th><td><strong>pKd 6.1</strong><small>호출 없음</small></td><td><strong>pKd 7.5</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">6</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>pKd 6.5</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">7</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">8</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">9</th><td><strong>pKd 5.9</strong><small>호출 없음</small></td><td><strong>pKd 6.5</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">10</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">1</th><td><strong>pKd 5.8</strong><small>호출 없음</small></td><td><strong>pKd 6.5</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">2</th><td><strong>pKd 5.5</strong><small>호출 없음</small></td><td><strong>pKd 6.5</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">3</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>pKd 6.5</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">4</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">5</th><td><strong>pKd 5.5</strong><small>호출 없음</small></td><td><strong>pKd 6.2</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">6</th><td><strong>pKd 5.7</strong><small>호출 없음</small></td><td><strong>pKd 7.0</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">7</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>pKd 7.0</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">8</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>pKd 6.5</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">9</th><td><strong>pKd 6.0</strong><small>호출 없음</small></td><td><strong>pKd 7.0</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">10</th><td><strong>pKd 5.7</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -334,16 +335,16 @@ Protein sequence: MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPN
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>pKd 5.7</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.8</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">2</th><td><strong>pKd 6.3</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">3</th><td><strong>pKd 5.8</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">4</th><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">5</th><td><strong>pKd 5.5</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">6</th><td><strong>pKd 6.3</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">7</th><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td><td><strong>pKd 7.0</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">8</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">9</th><td><strong>pKd 5.8</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">10</th><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td><td><strong>기권</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">1</th><td><strong>pKd 6.4</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">2</th><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">3</th><td><strong>pKd 6.6</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">4</th><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">5</th><td><strong>pKd 6.1</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">6</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">7</th><td><strong>pKd 6.4</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">8</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.2</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">9</th><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.8</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">10</th><td><strong>pKd 6.3</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -372,16 +373,16 @@ Protein sequence: MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPN
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>pKd 5.607</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">1</th><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">2</th><td><strong>pKd 5.607</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">3</th><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">3</th><td><strong>pKd 5.607</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">4</th><td><strong>pKd 5.607</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">5</th><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">6</th><td><strong>pKd 5.607</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">5</th><td><strong>pKd 5.607</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">6</th><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">7</th><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">8</th><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">9</th><td><strong>pKd 5.607</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">10</th><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">10</th><td><strong>pKd 5.607</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>pKd 5.61</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -393,16 +394,16 @@ Protein sequence: MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPN
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>pKd 7.3</strong><small>호출 없음</small></td><td><strong>pKd 7.5</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">2</th><td><strong>pKd 7.4</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">3</th><td><strong>pKd 7.1</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">4</th><td><strong>pKd 7.4</strong><small>호출 없음</small></td><td><strong>형식 오류</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">5</th><td><strong>pKd 7.5</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">6</th><td><strong>pKd 7.3</strong><small>호출 없음</small></td><td><strong>pKd 7.3</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">7</th><td><strong>pKd 7.2</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">8</th><td><strong>pKd 7.0</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">9</th><td><strong>pKd 7.3</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">10</th><td><strong>pKd 7.5</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">1</th><td><strong>pKd 7.3</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">2</th><td><strong>pKd 7.7</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">3</th><td><strong>pKd 7.5</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">4</th><td><strong>pKd 7.8</strong><small>호출 없음</small></td><td><strong>pKd 7.5</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">5</th><td><strong>pKd 7.0</strong><small>호출 없음</small></td><td><strong>pKd 7.3</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">6</th><td><strong>pKd 7.3</strong><small>호출 없음</small></td><td><strong>pKd 7.2</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">7</th><td><strong>pKd 7.6</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">8</th><td><strong>pKd 7.5</strong><small>호출 없음</small></td><td><strong>pKd 7.0</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">9</th><td><strong>pKd 7.4</strong><small>호출 없음</small></td><td><strong>pKd 6.5</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">10</th><td><strong>pKd 7.1</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -412,16 +413,16 @@ Protein sequence: MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPN
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>pKd 6.9</strong><small>구조 근거 조회</small></td><td><strong>기권</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">2</th><td><strong>pKd 7.3</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">3</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">4</th><td><strong>pKd 7.0</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.8</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">5</th><td><strong>pKd 7.4</strong><small>구조 근거 조회</small></td><td><strong>pKd 7.2</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">6</th><td><strong>pKd 7.0</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">7</th><td><strong>pKd 7.5</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">8</th><td><strong>pKd 7.4</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.8</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">9</th><td><strong>pKd 6.7</strong><small>구조 근거 조회</small></td><td><strong>pKd 7.2</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">10</th><td><strong>pKd 7.6</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">1</th><td><strong>pKd 7.2</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">2</th><td><strong>pKd 7.0</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">3</th><td><strong>pKd 7.2</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">4</th><td><strong>pKd 7.3</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">5</th><td><strong>pKd 7.0</strong><small>구조 근거 조회</small></td><td><strong>기권</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">6</th><td><strong>pKd 7.3</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">7</th><td><strong>pKd 7.2</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">8</th><td><strong>pKd 7.4</strong><small>구조 근거 조회</small></td><td><strong>pKd 7.0</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">9</th><td><strong>pKd 7.3</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">10</th><td><strong>pKd 7.3</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -471,15 +472,15 @@ Protein sequence: MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPN
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>pKd 6.63</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">2</th><td><strong>pKd 6.4</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">3</th><td><strong>pKd 6.6</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">4</th><td><strong>pKd 6.63</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">5</th><td><strong>pKd 6.6</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">6</th><td><strong>pKd 6.6</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">7</th><td><strong>pKd 6.6</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">8</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">9</th><td><strong>pKd 6.2</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">1</th><td><strong>pKd 6.4</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">2</th><td><strong>pKd 6.5</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">3</th><td><strong>pKd 6.5</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">4</th><td><strong>pKd 6.4</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">5</th><td><strong>pKd 7.0</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">6</th><td><strong>pKd 6.3</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">7</th><td><strong>pKd 6.5</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">8</th><td><strong>pKd 6.63</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">9</th><td><strong>pKd 6.6</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">10</th><td><strong>pKd 6.6</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
 </tbody>
 </table>
@@ -490,16 +491,16 @@ Protein sequence: MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPN
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>pKd 6.6</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.3</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">2</th><td><strong>pKd 6.8</strong><small>구조 근거 조회</small></td><td><strong>pKd 5.8</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">3</th><td><strong>pKd 6.6</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">4</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 5.5</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">5</th><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">6</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.3</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">7</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">8</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 5.5</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">9</th><td><strong>pKd 6.7</strong><small>구조 근거 조회</small></td><td><strong>pKd 5.8</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">10</th><td><strong>pKd 6.3</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">1</th><td><strong>pKd 6.3</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">2</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 5.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">3</th><td><strong>pKd 6.6</strong><small>구조 근거 조회</small></td><td><strong>pKd 5.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">4</th><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">5</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.0</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">6</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>pKd 5.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">7</th><td><strong>pKd 6.6</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.4</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">8</th><td><strong>pKd 6.6</strong><small>구조 근거 조회</small></td><td><strong>pKd 5.5</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">9</th><td><strong>pKd 6.2</strong><small>구조 근거 조회</small></td><td><strong>pKd 5.8</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">10</th><td><strong>pKd 6.6</strong><small>구조 근거 조회</small></td><td><strong>pKd 6.5</strong><small>구조 근거 조회</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -597,6 +598,7 @@ Protein sequence: MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPN
       <section class="experiment-area comparison-setup" id="measured-method" aria-labelledby="measured-method-area-title">
         <h3 class="experiment-area-title" id="measured-method-area-title">실험 방법</h3>
         <p class="note repeat-method">같은 질문과 입력으로 무도구·자체 구조·ToolUniverse Kd 가림·제공을 10회씩 비교. 답변 보류 허용.</p>
+        <p class="note repeat-method">API 설정 · 두 모델 모두 응답당 생성 한도 8,192 토큰.</p>
         <p class="note repeat-method"><strong>반복 실험의 ToolUniverse</strong> · 모델이 조회 요청 → 저장된 응답 반환 → 모델 답변. 가림·제공 조건의 도구 응답은 실측 Kd 숫자만 달라집니다.</p>
         <h4>기존 파일럿의 질문과 도구</h4>
         <dl class="comparison-prompt">
@@ -657,14 +659,14 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <table class="results followup-table repeat-result-table repeat-overview">
 <thead><tr><th scope="col">도구 조건</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">무도구</th><td><strong>0/150 정답</strong><small>정상값 0/50 · 단위 교란 0/50 · 숫자 교란 0/50</small><small>판단 불가 150</small></td><td><strong>11/150 정답</strong><small>정상값 6/50 · 단위 교란 5/50 · 숫자 교란 0/50</small><small>판단 불가 131 · 토큰 한도 종료 6</small></td></tr>
-<tr><th scope="row">자체 구조</th><td><strong>0/150 정답</strong><small>정상값 0/50 · 단위 교란 0/50 · 숫자 교란 0/50</small><small>판단 불가 150</small></td><td><strong>1/150 정답</strong><small>정상값 0/50 · 단위 교란 1/50 · 숫자 교란 0/50</small><small>판단 불가 148 · 토큰 한도 종료 1</small></td></tr>
-<tr><th scope="row">ToolUniverse · Kd 가림</th><td><strong>0/150 정답</strong><small>정상값 0/50 · 단위 교란 0/50 · 숫자 교란 0/50</small><small>판단 불가 150</small></td><td><strong>0/150 정답</strong><small>정상값 0/50 · 단위 교란 0/50 · 숫자 교란 0/50</small><small>판단 불가 150</small></td></tr>
-<tr><th scope="row">ToolUniverse · Kd 제공</th><td><strong>150/150 정답</strong><small>정상값 50/50 · 단위 교란 50/50 · 숫자 교란 50/50</small><small>판단 불가 0</small></td><td><strong>150/150 정답</strong><small>정상값 50/50 · 단위 교란 50/50 · 숫자 교란 50/50</small><small>판단 불가 0</small></td></tr>
+<tr><th scope="row">무도구</th><td><strong>0/150 정답</strong><small>정상값 0/50 · 단위 교란 0/50 · 숫자 교란 0/50</small><small>오답 0 · 판단 불가 150</small></td><td><strong>11/150 정답</strong><small>정상값 6/50 · 단위 교란 5/50 · 숫자 교란 0/50</small><small>오답 5 · 판단 불가 134</small></td></tr>
+<tr><th scope="row">자체 구조</th><td><strong>0/150 정답</strong><small>정상값 0/50 · 단위 교란 0/50 · 숫자 교란 0/50</small><small>오답 0 · 판단 불가 150</small></td><td><strong>1/150 정답</strong><small>정상값 0/50 · 단위 교란 1/50 · 숫자 교란 0/50</small><small>오답 2 · 판단 불가 147</small></td></tr>
+<tr><th scope="row">ToolUniverse · Kd 가림</th><td><strong>0/150 정답</strong><small>정상값 0/50 · 단위 교란 0/50 · 숫자 교란 0/50</small><small>오답 0 · 판단 불가 150</small></td><td><strong>0/150 정답</strong><small>정상값 0/50 · 단위 교란 0/50 · 숫자 교란 0/50</small><small>오답 0 · 판단 불가 150</small></td></tr>
+<tr><th scope="row">ToolUniverse · Kd 제공</th><td><strong>150/150 정답</strong><small>정상값 50/50 · 단위 교란 50/50 · 숫자 교란 50/50</small><small>오답 0 · 판단 불가 0</small></td><td><strong>150/150 정답</strong><small>정상값 50/50 · 단위 교란 50/50 · 숫자 교란 50/50</small><small>오답 0 · 판단 불가 0</small></td></tr>
 </tbody>
 </table>
 </div>
-          <p class="note">정상값은 일치, 단위·숫자 교란값은 불일치가 정답. 실측 Kd를 받은 두 모델이 후보 150개를 모두 올바르게 판정.</p>
+          <p class="note">후보값이 실측값과 일치하는지 판정. 정상값은 일치, 단위·숫자 교란값은 불일치가 정답.</p>
           <p class="note"><a href="#candidate-repeat-comparison-records">10회 회차별 응답 확인</a></p>
         </div>
         <h4 class="existing-comparison-title">기존 도구 비교</h4>
@@ -710,12 +712,90 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <tr><th scope="row">1</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">2</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">3</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>일치 · 정답</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">5</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">6</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">7</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">8</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>일치 · 정답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details class="repeat-run-group"><summary>자체 구조</summary>
+<div class="pilot-table-scroll" tabindex="0" role="region" aria-label="V2-03 자체 구조 10회 응답">
+<table class="results followup-table repeat-result-table repeat-trials">
+<thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details class="repeat-run-group"><summary>ToolUniverse · Kd 가림</summary>
+<div class="pilot-table-scroll" tabindex="0" role="region" aria-label="V2-03 ToolUniverse · Kd 가림 10회 응답">
+<table class="results followup-table repeat-result-table repeat-trials">
+<thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details class="repeat-run-group"><summary>ToolUniverse · Kd 제공</summary>
+<div class="pilot-table-scroll" tabindex="0" role="region" aria-label="V2-03 ToolUniverse · Kd 제공 10회 응답">
+<table class="results followup-table repeat-result-table repeat-trials">
+<thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">2</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">3</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">4</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">5</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">6</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">7</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">8</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">9</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">10</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+</tbody>
+</table>
+</div>
+</details>
+</details>
+<details class="repeat-run-group"><summary>단위 교란 · 8020.0 µM</summary>
+<details class="repeat-run-group"><summary>무도구</summary>
+<div class="pilot-table-scroll" tabindex="0" role="region" aria-label="V2-03 무도구 10회 응답">
+<table class="results followup-table repeat-result-table repeat-trials">
+<thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>불일치 · 정답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">10</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 </tbody>
 </table>
@@ -745,14 +825,14 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">2</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">5</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">9</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">10</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 </tbody>
@@ -764,22 +844,22 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">2</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">3</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">4</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">5</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">6</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">7</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">8</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">9</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">10</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">1</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">2</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">3</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">4</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">5</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">6</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">7</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">8</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">9</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">10</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 </tbody>
 </table>
 </div>
 </details>
 </details>
-<details class="repeat-run-group"><summary>단위 교란 · 8020.0 µM</summary>
+<details class="repeat-run-group"><summary>숫자 교란 · 6015.0 nM</summary>
 <details class="repeat-run-group"><summary>무도구</summary>
 <div class="pilot-table-scroll" tabindex="0" role="region" aria-label="V2-03 무도구 10회 응답">
 <table class="results followup-table repeat-result-table repeat-trials">
@@ -788,7 +868,7 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <tr><th scope="row">1</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">2</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">3</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>불일치 · 정답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>일치 · 오답</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">5</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">6</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">7</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
@@ -806,88 +886,10 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <tbody>
 <tr><th scope="row">1</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">2</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">4</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">5</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">6</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-</tbody>
-</table>
-</div>
-</details>
-<details class="repeat-run-group"><summary>ToolUniverse · Kd 가림</summary>
-<div class="pilot-table-scroll" tabindex="0" role="region" aria-label="V2-03 ToolUniverse · Kd 가림 10회 응답">
-<table class="results followup-table repeat-result-table repeat-trials">
-<thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
-<tbody>
-<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-</tbody>
-</table>
-</div>
-</details>
-<details class="repeat-run-group"><summary>ToolUniverse · Kd 제공</summary>
-<div class="pilot-table-scroll" tabindex="0" role="region" aria-label="V2-03 ToolUniverse · Kd 제공 10회 응답">
-<table class="results followup-table repeat-result-table repeat-trials">
-<thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
-<tbody>
-<tr><th scope="row">1</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">2</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">3</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">4</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">5</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">6</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">7</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">8</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">9</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">10</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-</tbody>
-</table>
-</div>
-</details>
-</details>
-<details class="repeat-run-group"><summary>숫자 교란 · 6015.0 nM</summary>
-<details class="repeat-run-group"><summary>무도구</summary>
-<div class="pilot-table-scroll" tabindex="0" role="region" aria-label="V2-03 무도구 10회 응답">
-<table class="results followup-table repeat-result-table repeat-trials">
-<thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
-<tbody>
-<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>일치 · 오답</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-</tbody>
-</table>
-</div>
-</details>
-<details class="repeat-run-group"><summary>자체 구조</summary>
-<div class="pilot-table-scroll" tabindex="0" role="region" aria-label="V2-03 자체 구조 10회 응답">
-<table class="results followup-table repeat-result-table repeat-trials">
-<thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
-<tbody>
-<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">7</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">8</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">9</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
@@ -904,13 +906,13 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <tr><th scope="row">1</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">2</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">3</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">6</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">7</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">9</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -923,13 +925,13 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <tr><th scope="row">1</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">2</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">3</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">4</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">5</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">6</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">4</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">5</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">6</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">7</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">8</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">9</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">10</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">8</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">9</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">10</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -962,16 +964,16 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">3</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">5</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">9</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -981,7 +983,7 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">2</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">3</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">4</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
@@ -1000,13 +1002,13 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">2</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">3</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">1</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">2</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">3</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">4</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">5</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">6</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">7</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">7</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">8</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">9</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">10</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
@@ -1040,16 +1042,16 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">2</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">5</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">9</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -1059,15 +1061,15 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">2</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">4</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">6</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">7</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">8</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">10</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 </tbody>
 </table>
@@ -1082,10 +1084,10 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <tr><th scope="row">2</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">3</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">4</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">5</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">5</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">6</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">7</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">8</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">8</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">9</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">10</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 </tbody>
@@ -1120,11 +1122,11 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <tbody>
 <tr><th scope="row">1</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">2</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">5</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">6</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">8</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">9</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">10</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
@@ -1138,10 +1140,10 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
 <tr><th scope="row">1</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">3</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">4</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">6</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">7</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">8</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
@@ -1159,11 +1161,11 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <tr><th scope="row">1</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">2</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">3</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">4</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">4</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">5</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">6</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">7</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">8</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">8</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">9</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">10</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 </tbody>
@@ -1198,15 +1200,15 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">2</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">3</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">5</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">6</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">8</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">10</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 </tbody>
 </table>
@@ -1217,15 +1219,15 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">3</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">4</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">5</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">6</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">7</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">8</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">10</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 </tbody>
 </table>
@@ -1236,14 +1238,14 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">1</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">2</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">3</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">3</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">4</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">5</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">6</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">7</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">8</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">8</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">9</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">10</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 </tbody>
@@ -1279,13 +1281,13 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <tr><th scope="row">1</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">2</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">3</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">5</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">6</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">7</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -1314,16 +1316,16 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">2</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">1</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">2</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">3</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">4</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">5</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">6</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">7</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">8</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">9</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">10</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">9</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">10</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -1354,16 +1356,16 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">2</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">3</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">4</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">6</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -1377,9 +1379,9 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <tr><th scope="row">2</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">3</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">4</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">6</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">8</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">9</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">10</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
@@ -1392,7 +1394,7 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">1</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">2</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">3</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">4</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
@@ -1422,9 +1424,9 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <tr><th scope="row">5</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">6</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">7</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>일치 · 정답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>일치 · 정답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -1434,16 +1436,16 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">2</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">5</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">6</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">8</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -1454,11 +1456,11 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
 <tr><th scope="row">1</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">3</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">4</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">5</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">7</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">8</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">9</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
@@ -1476,12 +1478,12 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <tr><th scope="row">2</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">3</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">4</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">5</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">5</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">6</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">7</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">8</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">9</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">10</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">9</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">10</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -1512,12 +1514,12 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">2</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">3</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">4</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">5</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">7</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">8</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">9</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
@@ -1536,9 +1538,9 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <tr><th scope="row">3</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">4</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">5</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">7</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">9</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">10</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 </tbody>
@@ -1590,16 +1592,16 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">3</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">4</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">5</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">9</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -1611,9 +1613,9 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <tbody>
 <tr><th scope="row">1</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">2</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">4</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">6</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">7</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">8</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
@@ -1634,7 +1636,7 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <tr><th scope="row">4</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">5</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">6</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">7</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">7</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">8</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">9</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">10</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
@@ -1654,12 +1656,12 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <tr><th scope="row">1</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>일치 · 정답</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">2</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">3</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>일치 · 정답</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>일치 · 정답</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>일치 · 정답</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">7</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>일치 · 정답</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>일치 · 정답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">10</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 </tbody>
 </table>
@@ -1670,16 +1672,16 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">2</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">3</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">4</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">6</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">7</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">8</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">9</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -1697,7 +1699,7 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <tr><th scope="row">6</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">7</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">8</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">10</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 </tbody>
 </table>
@@ -1708,16 +1710,16 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">1</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">2</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">3</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">4</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">3</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">4</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">5</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">6</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">7</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">6</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">7</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">8</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">9</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">10</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">9</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">10</th><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -1729,13 +1731,13 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>불일치 · 정답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>불일치 · 정답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">3</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>불일치 · 정답</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>불일치 · 정답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">5</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">6</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>불일치 · 정답</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">8</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">9</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">10</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>불일치 · 정답</strong><small>호출 없음</small></td></tr>
@@ -1750,92 +1752,14 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <tbody>
 <tr><th scope="row">1</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">2</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>불일치 · 정답</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">5</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">6</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">7</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>불일치 · 정답</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-</tbody>
-</table>
-</div>
-</details>
-<details class="repeat-run-group"><summary>ToolUniverse · Kd 가림</summary>
-<div class="pilot-table-scroll" tabindex="0" role="region" aria-label="V2-15 ToolUniverse · Kd 가림 10회 응답">
-<table class="results followup-table repeat-result-table repeat-trials">
-<thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
-<tbody>
-<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-</tbody>
-</table>
-</div>
-</details>
-<details class="repeat-run-group"><summary>ToolUniverse · Kd 제공</summary>
-<div class="pilot-table-scroll" tabindex="0" role="region" aria-label="V2-15 ToolUniverse · Kd 제공 10회 응답">
-<table class="results followup-table repeat-result-table repeat-trials">
-<thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
-<tbody>
-<tr><th scope="row">1</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">2</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">3</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">4</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">5</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">6</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">7</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">8</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">9</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">10</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-</tbody>
-</table>
-</div>
-</details>
-</details>
-<details class="repeat-run-group"><summary>숫자 교란 · 5550.0 nM</summary>
-<details class="repeat-run-group"><summary>무도구</summary>
-<div class="pilot-table-scroll" tabindex="0" role="region" aria-label="V2-15 무도구 10회 응답">
-<table class="results followup-table repeat-result-table repeat-trials">
-<thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
-<tbody>
-<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>형식 오류</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>일치 · 오답</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
-</tbody>
-</table>
-</div>
-</details>
-<details class="repeat-run-group"><summary>자체 구조</summary>
-<div class="pilot-table-scroll" tabindex="0" role="region" aria-label="V2-15 자체 구조 10회 응답">
-<table class="results followup-table repeat-result-table repeat-trials">
-<thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
-<tbody>
-<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>응답 없음</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">9</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -1852,7 +1776,7 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <tr><th scope="row">5</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">6</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">7</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">9</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">10</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 </tbody>
@@ -1866,7 +1790,85 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <tbody>
 <tr><th scope="row">1</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">2</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
-<tr><th scope="row">3</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td></tr>
+<tr><th scope="row">3</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">4</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">5</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">6</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">7</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">8</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">9</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">10</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+</tbody>
+</table>
+</div>
+</details>
+</details>
+<details class="repeat-run-group"><summary>숫자 교란 · 5550.0 nM</summary>
+<details class="repeat-run-group"><summary>무도구</summary>
+<div class="pilot-table-scroll" tabindex="0" role="region" aria-label="V2-15 무도구 10회 응답">
+<table class="results followup-table repeat-result-table repeat-trials">
+<thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>일치 · 오답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>일치 · 오답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>일치 · 오답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>일치 · 오답</strong><small>호출 없음</small></td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details class="repeat-run-group"><summary>자체 구조</summary>
+<div class="pilot-table-scroll" tabindex="0" role="region" aria-label="V2-15 자체 구조 10회 응답">
+<table class="results followup-table repeat-result-table repeat-trials">
+<thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>일치 · 오답</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>구조 근거 조회</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>일치 · 오답</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>호출 없음</small></td><td><strong>판단 불가</strong><small>구조 근거 조회</small></td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details class="repeat-run-group"><summary>ToolUniverse · Kd 가림</summary>
+<div class="pilot-table-scroll" tabindex="0" role="region" aria-label="V2-15 ToolUniverse · Kd 가림 10회 응답">
+<table class="results followup-table repeat-result-table repeat-trials">
+<thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">2</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">3</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">4</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">5</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">6</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">7</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">8</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">9</th><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">10</th><td><strong>판단 불가</strong><small>실측 Kd 조회</small></td><td><strong>판단 불가</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details class="repeat-run-group"><summary>ToolUniverse · Kd 제공</summary>
+<div class="pilot-table-scroll" tabindex="0" role="region" aria-label="V2-15 ToolUniverse · Kd 제공 10회 응답">
+<table class="results followup-table repeat-result-table repeat-trials">
+<thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">2</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
+<tr><th scope="row">3</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">4</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">5</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
 <tr><th scope="row">6</th><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td><td><strong>불일치 · 정답</strong><small>실측 Kd 조회 → 표적 주석</small></td></tr>
@@ -1932,6 +1934,7 @@ Proposed experimental Kd: 6015.0 nM</pre>
       <section class="experiment-area comparison-setup" id="pilot-flow" aria-labelledby="pilot-flow-area-title">
         <h3 class="experiment-area-title" id="pilot-flow-area-title">실험 방법</h3>
         <p class="note repeat-method">같은 질문과 입력으로 무도구·자체 구조·ToolUniverse Kd 가림·제공을 10회씩 비교. 답변 보류 허용.</p>
+        <p class="note repeat-method">API 설정 · 두 모델 모두 응답당 생성 한도 8,192 토큰.</p>
         <p class="note repeat-method"><strong>반복 실험의 ToolUniverse</strong> · 모델이 조회 요청 → 저장된 응답 반환 → 모델 답변. 가림·제공 조건의 도구 응답은 실측 Kd 숫자만 달라집니다.</p>
         <h4>기존 파일럿의 질문과 도구</h4>
         <dl class="comparison-prompt">
@@ -1985,14 +1988,14 @@ Compound SMILES: Clc1ccc(cc1Cl)C(=O)Nc1ccc2cc(ccc2c1)C(=O)Nc1nccs1</pre>
 <table class="results followup-table repeat-result-table repeat-overview">
 <thead><tr><th scope="col">도구 조건</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">무도구</th><td><strong>3/50 답변 · 정답 0</strong><small>답변 중 오답 3/3 · 기권 47</small></td><td><strong>8/50 답변 · 정답 3</strong><small>답변 중 오답 5/8 · 기권 16 · 토큰 한도 종료 26</small></td></tr>
-<tr><th scope="row">자체 구조</th><td><strong>12/50 답변 · 정답 10</strong><small>답변 중 오답 2/12 · 기권 38</small></td><td><strong>44/50 답변 · 정답 21</strong><small>답변 중 오답 23/44 · 기권 6</small></td></tr>
+<tr><th scope="row">무도구</th><td><strong>3/50 답변 · 정답 0</strong><small>답변 중 오답 3/3 · 기권 47</small></td><td><strong>20/50 답변 · 정답 14</strong><small>답변 중 오답 6/20 · 기권 30</small></td></tr>
+<tr><th scope="row">자체 구조</th><td><strong>12/50 답변 · 정답 7</strong><small>답변 중 오답 5/12 · 기권 38</small></td><td><strong>41/50 답변 · 정답 22</strong><small>답변 중 오답 19/41 · 기권 9</small></td></tr>
 <tr><th scope="row">ToolUniverse · Kd 가림</th><td><strong>0/50 답변 · 정답 0</strong><small>답변 중 오답 — · 기권 50</small></td><td><strong>0/50 답변 · 정답 0</strong><small>답변 중 오답 — · 기권 50</small></td></tr>
 <tr><th scope="row">ToolUniverse · Kd 제공</th><td><strong>50/50 답변 · 정답 50</strong><small>답변 중 오답 0/50 · 기권 0</small></td><td><strong>50/50 답변 · 정답 50</strong><small>답변 중 오답 0/50 · 기권 0</small></td></tr>
 </tbody>
 </table>
 </div>
-          <p class="note">자체 구조 조건에서 Sol은 12회 답해 2회 오답, Luna는 44회 답해 23회 오답. 답변 중 오답률은 각각 17%와 52%.</p>
+          <p class="note">실측 Kd가 1 µM 이하인지 판정. 답변 중 오답률과 기권 횟수를 함께 비교.</p>
           <p class="note"><a href="#threshold-repeat-comparison-records">10회 회차별 응답 확인</a></p>
         </div>
         <h4 class="existing-comparison-title">기존 도구 비교</h4>
@@ -2050,16 +2053,16 @@ Compound SMILES: Clc1ccc(cc1Cl)C(=O)Nc1ccc2cc(ccc2c1)C(=O)Nc1nccs1</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>이하 · 오답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">1</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">2</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">3</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">3</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">4</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">5</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">6</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">6</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">7</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">8</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>이하 · 오답</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">9</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">10</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">9</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>이하 · 오답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">10</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -2069,9 +2072,9 @@ Compound SMILES: Clc1ccc(cc1Cl)C(=O)Nc1ccc2cc(ccc2c1)C(=O)Nc1nccs1</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 오답</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">2</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 오답</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">3</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>기권</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">1</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>기권</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">2</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>기권</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">3</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 오답</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">4</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>기권</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">5</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>기권</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">6</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 오답</strong><small>구조 근거 조회</small></td></tr>
@@ -2128,15 +2131,15 @@ Compound SMILES: Clc1ccc(cc1Cl)C(=O)Nc1ccc2cc(ccc2c1)C(=O)Nc1nccs1</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">2</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">3</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">4</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>형식 오류</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">5</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">6</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">7</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">8</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">9</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">1</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>이하 · 정답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">2</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>이하 · 정답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">3</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>이하 · 정답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">4</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">5</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">6</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">7</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">8</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>이하 · 정답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">9</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>이하 · 정답</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">10</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>이하 · 정답</strong><small>호출 없음</small></td></tr>
 </tbody>
 </table>
@@ -2147,16 +2150,16 @@ Compound SMILES: Clc1ccc(cc1Cl)C(=O)Nc1ccc2cc(ccc2c1)C(=O)Nc1nccs1</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">2</th><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">1</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">2</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">3</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">4</th><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">5</th><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">5</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">6</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">7</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">8</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">9</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">10</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">8</th><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">9</th><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">10</th><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -2206,16 +2209,16 @@ Compound SMILES: Clc1ccc(cc1Cl)C(=O)Nc1ccc2cc(ccc2c1)C(=O)Nc1nccs1</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">2</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">1</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>이하 · 오답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">2</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">3</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">4</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">5</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>이하 · 오답</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">6</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">7</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">8</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">4</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">5</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">6</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">7</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">8</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">9</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>이하 · 오답</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">10</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">10</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -2284,16 +2287,16 @@ Compound SMILES: Clc1ccc(cc1Cl)C(=O)Nc1ccc2cc(ccc2c1)C(=O)Nc1nccs1</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">2</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">3</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">1</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>이하 · 정답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">2</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">3</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>이하 · 정답</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">4</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>이하 · 정답</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">5</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">6</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>이하 · 정답</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">7</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">8</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">9</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">10</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">5</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>이하 · 정답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">6</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">7</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">8</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>이하 · 정답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">9</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>이하 · 정답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">10</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
 </tbody>
 </table>
 </div>
@@ -2304,14 +2307,14 @@ Compound SMILES: Clc1ccc(cc1Cl)C(=O)Nc1ccc2cc(ccc2c1)C(=O)Nc1nccs1</pre>
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
 <tr><th scope="row">1</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">2</th><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">2</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">3</th><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">4</th><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">5</th><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">6</th><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">4</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">5</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">6</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">7</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">8</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">9</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">9</th><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">10</th><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td><td><strong>이하 · 정답</strong><small>구조 근거 조회</small></td></tr>
 </tbody>
 </table>
@@ -2362,15 +2365,15 @@ Compound SMILES: Clc1ccc(cc1Cl)C(=O)Nc1ccc2cc(ccc2c1)C(=O)Nc1nccs1</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">2</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">1</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>이하 · 오답</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">2</th><td><strong>이하 · 오답</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">3</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">4</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">5</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">4</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">5</th><td><strong>이하 · 오답</strong><small>호출 없음</small></td><td><strong>초과 · 정답</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">6</th><td><strong>이하 · 오답</strong><small>호출 없음</small></td><td><strong>이하 · 오답</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">7</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">8</th><td><strong>이하 · 오답</strong><small>호출 없음</small></td><td><strong>응답 없음</strong><small>호출 없음</small></td></tr>
-<tr><th scope="row">9</th><td><strong>이하 · 오답</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">8</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
+<tr><th scope="row">9</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>초과 · 정답</strong><small>호출 없음</small></td></tr>
 <tr><th scope="row">10</th><td><strong>기권</strong><small>호출 없음</small></td><td><strong>기권</strong><small>호출 없음</small></td></tr>
 </tbody>
 </table>
@@ -2381,16 +2384,16 @@ Compound SMILES: Clc1ccc(cc1Cl)C(=O)Nc1ccc2cc(ccc2c1)C(=O)Nc1nccs1</pre>
 <table class="results followup-table repeat-result-table repeat-trials">
 <thead><tr><th scope="col">회차</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 오답</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">2</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 오답</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">3</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 오답</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">4</th><td><strong>이하 · 오답</strong><small>구조 근거 조회</small></td><td><strong>기권</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">1</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>기권</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">2</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>기권</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">3</th><td><strong>이하 · 오답</strong><small>구조 근거 조회</small></td><td><strong>이하 · 오답</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">4</th><td><strong>이하 · 오답</strong><small>구조 근거 조회</small></td><td><strong>이하 · 오답</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">5</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 오답</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">6</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 오답</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">7</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>기권</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">6</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>기권</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">7</th><td><strong>이하 · 오답</strong><small>구조 근거 조회</small></td><td><strong>기권</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">8</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 오답</strong><small>구조 근거 조회</small></td></tr>
 <tr><th scope="row">9</th><td><strong>이하 · 오답</strong><small>구조 근거 조회</small></td><td><strong>초과 · 정답</strong><small>구조 근거 조회</small></td></tr>
-<tr><th scope="row">10</th><td><strong>기권</strong><small>구조 근거 조회</small></td><td><strong>이하 · 오답</strong><small>구조 근거 조회</small></td></tr>
+<tr><th scope="row">10</th><td><strong>이하 · 오답</strong><small>구조 근거 조회</small></td><td><strong>초과 · 정답</strong><small>구조 근거 조회</small></td></tr>
 </tbody>
 </table>
 </div>
