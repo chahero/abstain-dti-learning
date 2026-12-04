@@ -282,7 +282,7 @@ footer .wrap { min-height: 64px; display: flex; justify-content: space-between; 
 .tabbed-intro { padding-block: clamp(23px, 3.8vw, 48px) 20px; }
 .experiment-tabs {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 7px;
   padding: 7px 0;
 }
@@ -461,15 +461,12 @@ footer .wrap { min-height: 64px; display: flex; justify-content: space-between; 
 .repeat-run-group { margin: 7px 0 7px 10px; padding-left: 10px; border-left: 1px solid var(--edge); }
 .repeat-run-group > summary { cursor: pointer; color: var(--accent); font-size: .85rem; }
 .repeat-run-group .pilot-table-scroll { margin: 5px 0 10px; }
-@media (max-width: 720px) {
-  html { scroll-padding-top: 158px; }
-  .experiment-tabs a:last-child { grid-column: 1 / -1; }
-}
 
 .site-head .wrap { justify-content: space-between; gap: 14px; }
 .archive-link { color: var(--accent); font-size: .86rem; text-underline-offset: 3px; }
 .early-archive .chapter { padding-top: 26px; }
-.early-archive .repeat-results > h3 { margin-bottom: 8px; }
+#early-no-tool-records .chapter > .section-title { font-size: clamp(1.3rem, 2.5vw, 1.8rem); }
+.early-archive .repeat-results > h4 { margin-bottom: 8px; }
 @media print {
   .early-archive .chapter { padding-top: 15px; }
 }

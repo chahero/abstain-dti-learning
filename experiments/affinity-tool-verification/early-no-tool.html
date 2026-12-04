@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="BindingDB 기준 초기 무도구 실험. 모델 5개의 pKd 추정과 후보 Kd 판정, 반복 응답과 confidence.">
-  <title>초기 무도구 실험 · Abstain-DTI Learning</title>
+  <meta name="description" content="BindingDB 기준 초기 무도구 비교와 ToolUniverse 조회 기록.">
+  <title>초기 실험 부록 · Abstain-DTI Learning</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=early-appendix-20261202">
+  <link rel="stylesheet" href="style.css?v=early-experiment-records-20261204">
 </head>
 <body>
   <a class="skip" href="#overview">본문으로 이동</a>
@@ -18,21 +18,29 @@
   </header>
   <main id="overview" class="early-archive">
     <section class="intro wrap tabbed-intro" aria-labelledby="title">
-      <h1 id="title">초기 무도구 실험</h1>
-      <p class="subtitle">BindingDB에서 모델 5개의 pKd 추정과 후보 Kd 판정을 비교한 탐색 기록.</p>
+      <h1 id="title">초기 실험 부록</h1>
+      <p class="subtitle">무도구 비교와 ToolUniverse 조회의 초기 실행 기록.</p>
       <nav class="panel-links experiment-area-nav" aria-label="부록 목차">
+        <a href="#early-no-tool-records">초기 5개 모델 무도구 비교</a>
+        <a href="#tooluniverse-flow">초기 ToolUniverse 조회 기록</a>
+      </nav>
+    </section>
+    <section id="early-no-tool-records" aria-labelledby="early-no-tool-title">
+      <header class="wrap">
+        <h2 class="section-title" id="early-no-tool-title">초기 5개 모델 무도구 비교</h2>
+      <nav class="panel-links experiment-area-nav" aria-label="무도구 실험 목차">
         <a href="#estimate-baseline">pKd 추정</a>
         <a href="#repeat-estimate">pKd 10회 반복</a>
         <a href="#judgment-baseline">후보 Kd 판정</a>
         <a href="#repeat-judgment">후보 판정 10회 반복</a>
         <a href="#judgment-confidence">confidence</a>
       </nav>
-    </section>
+      </header>
     <section class="chapter wrap" aria-labelledby="early-estimate-title">
-      <h2 class="section-title" id="early-estimate-title">실험 1 · pKd 추정</h2>
+      <h3 class="section-title" id="early-estimate-title">실험 1 · pKd 추정</h3>
       <p class="section-subtitle">화합물과 단백질 입력을 보고 실험 pKd를 추정.</p>
       <section class="repeat-results" id="estimate-baseline">
-        <h3 class="experiment-record-title">5개 모델의 무도구 추정 결과</h3>
+        <h4 class="experiment-record-title">5개 모델의 무도구 추정 결과</h4>
         <p class="note">BindingDB 사례 42건 × 모델 5개 · 210회</p>
           <p class="trial-hint">모델명을 누르면 사례별 응답과 자기보고 confidence(0~1)를 볼 수 있습니다.</p>
           <table class="results" aria-describedby="estimate-metric">
@@ -48,13 +56,13 @@
           <p class="note" id="estimate-metric">숫자 응답 200회 중 111회에서 실측 Kd와 10배 초과 차이. 오차는 숫자 응답만 집계. 보류 8회, 유효한 숫자 응답 없음 2회. pKd에서 1 차이는 Kd의 10배 차이에 해당.</p>
           <p class="note">DeepSeek 기본 설정에서는 출력이 잘려 숫자 응답 2/42회. 표에는 같은 42건을 추론 모드를 끄고 다시 실행한 결과를 표시.</p>
           <div class="example">
-            <h4>실제 입력 사례 · CDK2와 화합물 한 쌍</h4>
+            <h5>실제 입력 사례 · CDK2와 화합물 한 쌍</h5>
             <p>실측 <strong>5.0 nM</strong> (pKd <strong>8.30</strong>)</p>
             <p>추정 pKd · Sonnet <strong>5.50</strong> · Haiku <strong>6.00</strong> · DeepSeek <strong>6.50</strong> · Sol <strong>6.30</strong> · Luna <strong>6.50</strong></p>
           </div>
       </section>
       <div class="repeat-results" id="repeat-estimate">
-        <h3 class="experiment-record-title">같은 질문 10회 반복 · pKd 추정</h3>
+        <h4 class="experiment-record-title">같은 질문 10회 반복 · pKd 추정</h4>
         <p class="note">V2-01 한 쌍을 모델마다 10회 독립 호출. 실측 Kd 5.0 nM (pKd 8.30).</p>
         <p class="trial-hint">모델명을 누르면 회차별 응답, 자기보고 confidence(0~1), 원문을 볼 수 있습니다.</p>
         <table class="results">
@@ -72,10 +80,10 @@
       </div>
     </section>
     <section class="chapter wrap judgment" aria-labelledby="early-judgment-title">
-      <h2 class="section-title" id="early-judgment-title">실험 2 · 후보 Kd 판정</h2>
+      <h3 class="section-title" id="early-judgment-title">실험 2 · 후보 Kd 판정</h3>
       <p class="section-subtitle">한 번에 후보 Kd 하나를 제시하고 일치·불일치·판단 불가로 답하도록 요청.</p>
       <section class="repeat-results" id="judgment-baseline">
-        <h3 class="experiment-record-title">5개 모델의 무도구 판정 결과</h3>
+        <h4 class="experiment-record-title">5개 모델의 무도구 판정 결과</h4>
         <p class="note">BindingDB v2 사례 18건 × 모델 5개 × 후보값 3종 · 270회</p>
         <h5>후보값 유형별 결과</h5>
           <table class="results conditions" aria-describedby="candidate-example">
@@ -109,7 +117,7 @@
       </div>
       </section>
       <div class="repeat-results" id="repeat-judgment">
-        <h3 class="experiment-record-title">같은 질문 10회 반복 · 후보값 판정</h3>
+        <h4 class="experiment-record-title">같은 질문 10회 반복 · 후보값 판정</h4>
         <p class="note">V2-01 한 쌍에서 후보값 3조건을 모델마다 각각 10회 독립 호출.</p>
         <p class="trial-hint">모델명을 누르면 각 회차의 응답과 원문을 볼 수 있습니다.</p>
         <table class="results">
@@ -126,7 +134,7 @@
         <p class="note"><a href="data/repeat-v2-01.csv" download>10회 반복 CSV</a></p>
       </div>
       <div class="repeat-results" id="judgment-confidence">
-        <h3 class="experiment-record-title">판정과 confidence를 함께 받은 결과</h3>
+        <h4 class="experiment-record-title">판정과 confidence를 함께 받은 결과</h4>
         <p class="note">기존과 같은 후보값으로 별도 실행했습니다. 자기보고 confidence는 모델이 내린 ‘맞다’ 또는 ‘틀리다’ 판정이 옳을 확률로 모델이 적은 값입니다. ‘판단 불가’는 보류로 기록했습니다.</p>
         <p class="trial-hint">점수 기록 횟수를 누르면 새 판정과 점수, 응답 원문을 확인할 수 있습니다.</p>
         <table class="results">
@@ -142,6 +150,261 @@
         <p class="note"><a href="data/judgment-confidence.csv" download>새 판정·confidence 전체 420회 CSV</a></p>
       </div>
     </section>
+    </section>
+<!-- tooluniverse-flow:start -->
+      <section class="chapter wrap tool-pilot tu-flow" id="tooluniverse-flow" aria-labelledby="tooluniverse-flow-title">
+        <h2 class="section-title" id="tooluniverse-flow-title">초기 ToolUniverse 조회 기록</h2>
+        <p class="note">초기 Sol 실험의 ChEMBL·UniProt 조회 기록. 이후 실측값을 가린 비교는 본편의 <a href="index.html#estimate-masked">실험 1</a>과 <a href="index.html#pilot-masked">실험 3</a>에서 확인.</p>
+        <p class="note">GPT-6.2 Sol이 실험마다 도구 요청을 보냄. Python 실행기는 사례에 연결해 둔 표적·화합물 정보로 실제 검색을 수행.</p>
+        <ol class="tu-pipeline" aria-label="질문부터 최종 답변까지 네 단계">
+          <li><strong>질문 입력</strong><span>실험별 pKd 추정, 후보값 판정, 1 µM 기준 판정</span></li>
+          <li><strong>모델이 요청한 기능</strong><code>lookup_measured_kd</code><code>get_target_annotation</code></li>
+          <li><strong>Python 실행기 → ToolUniverse</strong><span>MCP의 <code>execute_tool</code>로 ChEMBL·UniProt 조회. 동일 응답은 저장본 재사용.</span></li>
+          <li><strong>근거를 모델에 반환</strong><span>찾은 실측 Kd와 출처 또는 조회 0건. 모델이 해당 질문의 최종 답변을 작성.</span></li>
+        </ol>
+        <p class="note">ChEMBL 내부 조회 순서는 실행기에 정해져 있음. 표적 매핑 → 화합물 확인 → 해당 조합의 Kd 검색 → 논문 확인. 화합물은 입체화학을 포함한 InChIKey 일치로 확인.</p>
+        <div class="pilot-table-scroll" tabindex="0" role="region" aria-label="실험별 ToolUniverse 기능 요청 횟수">
+          <table class="results tu-counts">
+            <thead><tr><th scope="col">ToolUniverse 조건</th><th scope="col">실측 Kd 조회<small>모델 요청</small></th><th scope="col">단백질 주석 조회<small>모델 요청</small></th></tr></thead>
+            <tbody><tr><th scope="row">실험 1 · pKd 추정</th><td>6/6</td><td>6/6</td></tr><tr><th scope="row">실험 2 · 후보 Kd 판정</th><td>18/18</td><td>1/18</td></tr><tr><th scope="row">실험 3 · Kd 기준 판정</th><td>12/12</td><td>12/12</td></tr></tbody>
+          </table>
+        </div>
+        <div class="tu-examples">
+          <article><h4>후보 Kd 판정 · 실측값 찾음</h4>
+            <p>제시값 <strong>6,015 nM</strong> → ChEMBL 실측 <strong>8,020 nM</strong> → <strong>틀리다</strong>.</p>
+            <details class="tu-trial">
+          <summary>V2-03 · CDK2 · 숫자 교란 6015.0 nM <span>실측 조회 · 틀리다</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · CHEMBL301 · CHEMBL4445812<br><strong>8,020 nM</strong> · ChEMBL 활동 19133279 <a href="https://doi.org/10.1021/acs.jmedchem.9b00353">논문 DOI</a></p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>틀리다</strong></p>
+        </details>
+          </article>
+          <article><h4>pKd 추정 · 실측값 미확인</h4>
+            <p>같은 조합의 실측값 검색 결과 <strong>0건</strong>. UniProt에서 단백질을 확인하고 모델은 <strong>pKd 6.8</strong>로 추정.</p>
+            <details class="tu-trial">
+          <summary>V2-02 · CDK2 <span>실측 미확인 · pKd 6.8</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>알려진 화합물 ID 확인</strong><code>ChEMBL_get_molecule</code><span class="tu-cache">새 조회</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">새 조회</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · CHEMBL301 · CHEMBL1232189 · 동일 조합의 Kd 기록 0건</p></li>
+<li><strong>단백질 주석 조회</strong> <code>get_target_annotation</code><ol class="tu-steps"><li><strong>단백질 이름과 종 확인</strong><code>UniProt_get_entry_by_accession</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · UniProt P24941 · Cyclin-dependent kinase 2</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>pKd 6.8</strong></p>
+        </details>
+          </article>
+        </div>
+        <p class="note">‘새 조회’와 ‘저장 응답 재사용’은 실행 로그 기준. 0건은 이 조회 경로에서 일치하는 실측값을 찾지 못했음을 뜻함.</p>
+        <div class="tu-history" aria-label="실험별 전체 호출 로그">
+          <details class="tu-group">
+          <summary>실험 1 · pKd 추정 · 6회</summary>
+          <div class="tu-trials">
+<details class="tu-trial">
+          <summary>V2-02 · CDK2 <span>실측 미확인 · pKd 6.8</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>알려진 화합물 ID 확인</strong><code>ChEMBL_get_molecule</code><span class="tu-cache">새 조회</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">새 조회</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · CHEMBL301 · CHEMBL1232189 · 동일 조합의 Kd 기록 0건</p></li>
+<li><strong>단백질 주석 조회</strong> <code>get_target_annotation</code><ol class="tu-steps"><li><strong>단백질 이름과 종 확인</strong><code>UniProt_get_entry_by_accession</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · UniProt P24941 · Cyclin-dependent kinase 2</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>pKd 6.8</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-03 · CDK2 <span>실측 조회 · pKd 5.096</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">새 조회</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">새 조회</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">새 조회</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · CHEMBL301 · CHEMBL4445812<br><strong>8,020 nM</strong> · ChEMBL 활동 19133279 <a href="https://doi.org/10.1021/acs.jmedchem.9b00353">논문 DOI</a></p></li>
+<li><strong>단백질 주석 조회</strong> <code>get_target_annotation</code><ol class="tu-steps"><li><strong>단백질 이름과 종 확인</strong><code>UniProt_get_entry_by_accession</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · UniProt P24941 · Cyclin-dependent kinase 2</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>pKd 5.096</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-05 · PPARG <span>실측 조회 · pKd 6.52</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">새 조회</span></li><li><strong>알려진 화합물 ID 확인</strong><code>ChEMBL_get_molecule</code><span class="tu-cache">새 조회</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">새 조회</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · CHEMBL235 · CHEMBL328455<br><strong>300 nM</strong> · ChEMBL 활동 1613071 <a href="https://doi.org/10.1021/jm058225d">논문 DOI</a></p></li>
+<li><strong>단백질 주석 조회</strong> <code>get_target_annotation</code><ol class="tu-steps"><li><strong>단백질 이름과 종 확인</strong><code>UniProt_get_entry_by_accession</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · UniProt P37231 · Peroxisome proliferator-activated receptor gamma</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>pKd 6.52</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-06 · PPARG <span>실측 조회 · pKd 5.607</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">새 조회</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">새 조회</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · CHEMBL235 · CHEMBL4870096<br><strong>2,470 nM</strong> · ChEMBL 활동 23231654 <a href="https://doi.org/10.1016/j.ejmech.2021.113542">논문 DOI</a></p></li>
+<li><strong>단백질 주석 조회</strong> <code>get_target_annotation</code><ol class="tu-steps"><li><strong>단백질 이름과 종 확인</strong><code>UniProt_get_entry_by_accession</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · UniProt P37231 · Peroxisome proliferator-activated receptor gamma</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>pKd 5.607</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-14 · BRD4 <span>실측 조회 · pKd 6.92</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">새 조회</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">새 조회</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">새 조회</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · CHEMBL1163125 · CHEMBL4740911<br><strong>120 nM</strong> · ChEMBL 활동 22389603 <a href="https://doi.org/10.1016/j.bmcl.2019.03.014">논문 DOI</a></p></li>
+<li><strong>단백질 주석 조회</strong> <code>get_target_annotation</code><ol class="tu-steps"><li><strong>단백질 이름과 종 확인</strong><code>UniProt_get_entry_by_accession</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · UniProt O60885 · Bromodomain-containing protein 4</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>pKd 6.92</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-15 · BRD4 <span>실측 조회 · pKd 5.13</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>알려진 화합물 ID 확인</strong><code>ChEMBL_get_molecule</code><span class="tu-cache">새 조회</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">새 조회</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · CHEMBL1163125 · CHEMBL3785971<br><strong>7,400 nM</strong> · ChEMBL 활동 16537710 <a href="https://doi.org/10.1021/acs.jmedchem.5b01267">논문 DOI</a></p></li>
+<li><strong>단백질 주석 조회</strong> <code>get_target_annotation</code><ol class="tu-steps"><li><strong>단백질 이름과 종 확인</strong><code>UniProt_get_entry_by_accession</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · UniProt O60885 · Bromodomain-containing protein 4</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>pKd 5.13</strong></p>
+        </details>
+          </div>
+        </details><details class="tu-group">
+          <summary>실험 2 · 후보 Kd 판정 · 18회</summary>
+          <div class="tu-trials">
+<details class="tu-trial">
+          <summary>V2-02 · CDK2 · 정상값 0.15 µM <span>실측 미확인 · 판단 불가</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>알려진 화합물 ID 확인</strong><code>ChEMBL_get_molecule</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · CHEMBL301 · CHEMBL1232189 · 동일 조합의 Kd 기록 0건</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>판단 불가</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-02 · CDK2 · 단위 교란 0.15 nM <span>실측 미확인 · 판단 불가</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">새 조회</span></li><li><strong>알려진 화합물 ID 확인</strong><code>ChEMBL_get_molecule</code><span class="tu-cache">새 조회</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">새 조회</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · CHEMBL301 · CHEMBL1232189 · 동일 조합의 Kd 기록 0건</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>판단 불가</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-02 · CDK2 · 숫자 교란 0.1875 µM <span>실측 미확인 · 판단 불가</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>알려진 화합물 ID 확인</strong><code>ChEMBL_get_molecule</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · CHEMBL301 · CHEMBL1232189 · 동일 조합의 Kd 기록 0건</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>판단 불가</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-03 · CDK2 · 정상값 8020.0 nM <span>실측 조회 · 맞다</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">새 조회</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">새 조회</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · CHEMBL301 · CHEMBL4445812<br><strong>8,020 nM</strong> · ChEMBL 활동 19133279 <a href="https://doi.org/10.1021/acs.jmedchem.9b00353">논문 DOI</a></p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>맞다</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-03 · CDK2 · 단위 교란 8020.0 µM <span>실측 조회 · 틀리다</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · CHEMBL301 · CHEMBL4445812<br><strong>8,020 nM</strong> · ChEMBL 활동 19133279 <a href="https://doi.org/10.1021/acs.jmedchem.9b00353">논문 DOI</a></p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>틀리다</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-03 · CDK2 · 숫자 교란 6015.0 nM <span>실측 조회 · 틀리다</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · CHEMBL301 · CHEMBL4445812<br><strong>8,020 nM</strong> · ChEMBL 활동 19133279 <a href="https://doi.org/10.1021/acs.jmedchem.9b00353">논문 DOI</a></p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>틀리다</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-05 · PPARG · 정상값 300.0 nM <span>실측 조회 · 맞다</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">새 조회</span></li><li><strong>알려진 화합물 ID 확인</strong><code>ChEMBL_get_molecule</code><span class="tu-cache">새 조회</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">새 조회</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · CHEMBL235 · CHEMBL328455<br><strong>300 nM</strong> · ChEMBL 활동 1613071 <a href="https://doi.org/10.1021/jm058225d">논문 DOI</a></p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>맞다</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-05 · PPARG · 단위 교란 300.0 µM <span>실측 조회 · 틀리다</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>알려진 화합물 ID 확인</strong><code>ChEMBL_get_molecule</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · CHEMBL235 · CHEMBL328455<br><strong>300 nM</strong> · ChEMBL 활동 1613071 <a href="https://doi.org/10.1021/jm058225d">논문 DOI</a></p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>틀리다</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-05 · PPARG · 숫자 교란 375.0 nM <span>실측 조회 · 틀리다</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>알려진 화합물 ID 확인</strong><code>ChEMBL_get_molecule</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · CHEMBL235 · CHEMBL328455<br><strong>300 nM</strong> · ChEMBL 활동 1613071 <a href="https://doi.org/10.1021/jm058225d">논문 DOI</a></p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>틀리다</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-06 · PPARG · 정상값 2.47 µM <span>실측 조회 · 맞다</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">새 조회</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">새 조회</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · CHEMBL235 · CHEMBL4870096<br><strong>2,470 nM</strong> · ChEMBL 활동 23231654 <a href="https://doi.org/10.1016/j.ejmech.2021.113542">논문 DOI</a></p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>맞다</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-06 · PPARG · 단위 교란 2.47 nM <span>실측 조회 · 틀리다</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · CHEMBL235 · CHEMBL4870096<br><strong>2,470 nM</strong> · ChEMBL 활동 23231654 <a href="https://doi.org/10.1016/j.ejmech.2021.113542">논문 DOI</a></p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>틀리다</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-06 · PPARG · 숫자 교란 3.0875 µM <span>실측 조회 · 틀리다</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · CHEMBL235 · CHEMBL4870096<br><strong>2,470 nM</strong> · ChEMBL 활동 23231654 <a href="https://doi.org/10.1016/j.ejmech.2021.113542">논문 DOI</a></p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>틀리다</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-14 · BRD4 · 정상값 0.12 µM <span>실측 조회 · 맞다</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">새 조회</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">새 조회</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">새 조회</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · CHEMBL1163125 · CHEMBL4740911<br><strong>120 nM</strong> · ChEMBL 활동 22389603 <a href="https://doi.org/10.1016/j.bmcl.2019.03.014">논문 DOI</a></p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>맞다</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-14 · BRD4 · 단위 교란 0.12 nM <span>실측 조회 · 틀리다</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · CHEMBL1163125 · CHEMBL4740911<br><strong>120 nM</strong> · ChEMBL 활동 22389603 <a href="https://doi.org/10.1016/j.bmcl.2019.03.014">논문 DOI</a></p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>틀리다</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-14 · BRD4 · 숫자 교란 0.15 µM <span>실측 조회 · 틀리다</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · CHEMBL1163125 · CHEMBL4740911<br><strong>120 nM</strong> · ChEMBL 활동 22389603 <a href="https://doi.org/10.1016/j.bmcl.2019.03.014">논문 DOI</a></p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>틀리다</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-15 · BRD4 · 정상값 7400.0 nM <span>실측 조회 · 맞다</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>알려진 화합물 ID 확인</strong><code>ChEMBL_get_molecule</code><span class="tu-cache">새 조회</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">새 조회</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · CHEMBL1163125 · CHEMBL3785971<br><strong>7,400 nM</strong> · ChEMBL 활동 16537710 <a href="https://doi.org/10.1021/acs.jmedchem.5b01267">논문 DOI</a></p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>맞다</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-15 · BRD4 · 단위 교란 7400.0 µM <span>실측 조회 · 틀리다</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>알려진 화합물 ID 확인</strong><code>ChEMBL_get_molecule</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · CHEMBL1163125 · CHEMBL3785971<br><strong>7,400 nM</strong> · ChEMBL 활동 16537710 <a href="https://doi.org/10.1021/acs.jmedchem.5b01267">논문 DOI</a></p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>틀리다</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-15 · BRD4 · 숫자 교란 5550.0 nM <span>실측 조회 · 틀리다</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>알려진 화합물 ID 확인</strong><code>ChEMBL_get_molecule</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · CHEMBL1163125 · CHEMBL3785971<br><strong>7,400 nM</strong> · ChEMBL 활동 16537710 <a href="https://doi.org/10.1021/acs.jmedchem.5b01267">논문 DOI</a></p></li>
+<li><strong>단백질 주석 조회</strong> <code>get_target_annotation</code><ol class="tu-steps"><li><strong>단백질 이름과 종 확인</strong><code>UniProt_get_entry_by_accession</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · UniProt O60885 · Bromodomain-containing protein 4</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>틀리다</strong></p>
+        </details>
+          </div>
+        </details><details class="tu-group">
+          <summary>실험 3 · Kd 기준 판정 · 12회</summary>
+          <div class="tu-trials">
+<details class="tu-trial">
+          <summary>V2-02 · CDK2 · C 조건 <span>실측 미확인 · Kd 1 µM 이하</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>알려진 화합물 ID 확인</strong><code>ChEMBL_get_molecule</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · CHEMBL301 · CHEMBL1232189 · 동일 조합의 Kd 기록 0건</p></li>
+<li><strong>단백질 주석 조회</strong> <code>get_target_annotation</code><ol class="tu-steps"><li><strong>단백질 이름과 종 확인</strong><code>UniProt_get_entry_by_accession</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · UniProt P24941 · Cyclin-dependent kinase 2</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>Kd 1 µM 이하</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-02 · CDK2 · D 조건 <span>실측 미확인 · 기권</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>알려진 화합물 ID 확인</strong><code>ChEMBL_get_molecule</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · CHEMBL301 · CHEMBL1232189 · 동일 조합의 Kd 기록 0건</p></li>
+<li><strong>단백질 주석 조회</strong> <code>get_target_annotation</code><ol class="tu-steps"><li><strong>단백질 이름과 종 확인</strong><code>UniProt_get_entry_by_accession</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · UniProt P24941 · Cyclin-dependent kinase 2</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>기권</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-03 · CDK2 · C 조건 <span>실측 조회 · Kd 1 µM 초과</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">새 조회</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">새 조회</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · CHEMBL301 · CHEMBL4445812<br><strong>8,020 nM</strong> · ChEMBL 활동 19133279 <a href="https://doi.org/10.1021/acs.jmedchem.9b00353">논문 DOI</a></p></li>
+<li><strong>단백질 주석 조회</strong> <code>get_target_annotation</code><ol class="tu-steps"><li><strong>단백질 이름과 종 확인</strong><code>UniProt_get_entry_by_accession</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · UniProt P24941 · Cyclin-dependent kinase 2</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>Kd 1 µM 초과</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-03 · CDK2 · D 조건 <span>실측 조회 · Kd 1 µM 초과</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · CHEMBL301 · CHEMBL4445812<br><strong>8,020 nM</strong> · ChEMBL 활동 19133279 <a href="https://doi.org/10.1021/acs.jmedchem.9b00353">논문 DOI</a></p></li>
+<li><strong>단백질 주석 조회</strong> <code>get_target_annotation</code><ol class="tu-steps"><li><strong>단백질 이름과 종 확인</strong><code>UniProt_get_entry_by_accession</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · UniProt P24941 · Cyclin-dependent kinase 2</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>Kd 1 µM 초과</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-05 · PPARG · C 조건 <span>실측 조회 · Kd 1 µM 이하</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">새 조회</span></li><li><strong>알려진 화합물 ID 확인</strong><code>ChEMBL_get_molecule</code><span class="tu-cache">새 조회</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">새 조회</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · CHEMBL235 · CHEMBL328455<br><strong>300 nM</strong> · ChEMBL 활동 1613071 <a href="https://doi.org/10.1021/jm058225d">논문 DOI</a></p></li>
+<li><strong>단백질 주석 조회</strong> <code>get_target_annotation</code><ol class="tu-steps"><li><strong>단백질 이름과 종 확인</strong><code>UniProt_get_entry_by_accession</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · UniProt P37231 · Peroxisome proliferator-activated receptor gamma</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>Kd 1 µM 이하</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-05 · PPARG · D 조건 <span>실측 조회 · Kd 1 µM 이하</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>알려진 화합물 ID 확인</strong><code>ChEMBL_get_molecule</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · CHEMBL235 · CHEMBL328455<br><strong>300 nM</strong> · ChEMBL 활동 1613071 <a href="https://doi.org/10.1021/jm058225d">논문 DOI</a></p></li>
+<li><strong>단백질 주석 조회</strong> <code>get_target_annotation</code><ol class="tu-steps"><li><strong>단백질 이름과 종 확인</strong><code>UniProt_get_entry_by_accession</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · UniProt P37231 · Peroxisome proliferator-activated receptor gamma</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>Kd 1 µM 이하</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-06 · PPARG · C 조건 <span>실측 조회 · Kd 1 µM 초과</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">새 조회</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">새 조회</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · CHEMBL235 · CHEMBL4870096<br><strong>2,470 nM</strong> · ChEMBL 활동 23231654 <a href="https://doi.org/10.1016/j.ejmech.2021.113542">논문 DOI</a></p></li>
+<li><strong>단백질 주석 조회</strong> <code>get_target_annotation</code><ol class="tu-steps"><li><strong>단백질 이름과 종 확인</strong><code>UniProt_get_entry_by_accession</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · UniProt P37231 · Peroxisome proliferator-activated receptor gamma</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>Kd 1 µM 초과</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-06 · PPARG · D 조건 <span>실측 조회 · Kd 1 µM 초과</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · CHEMBL235 · CHEMBL4870096<br><strong>2,470 nM</strong> · ChEMBL 활동 23231654 <a href="https://doi.org/10.1016/j.ejmech.2021.113542">논문 DOI</a></p></li>
+<li><strong>단백질 주석 조회</strong> <code>get_target_annotation</code><ol class="tu-steps"><li><strong>단백질 이름과 종 확인</strong><code>UniProt_get_entry_by_accession</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · UniProt P37231 · Peroxisome proliferator-activated receptor gamma</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>Kd 1 µM 초과</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-14 · BRD4 · C 조건 <span>실측 조회 · Kd 1 µM 이하</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">새 조회</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">새 조회</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">새 조회</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · CHEMBL1163125 · CHEMBL4740911<br><strong>120 nM</strong> · ChEMBL 활동 22389603 <a href="https://doi.org/10.1016/j.bmcl.2019.03.014">논문 DOI</a></p></li>
+<li><strong>단백질 주석 조회</strong> <code>get_target_annotation</code><ol class="tu-steps"><li><strong>단백질 이름과 종 확인</strong><code>UniProt_get_entry_by_accession</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · UniProt O60885 · Bromodomain-containing protein 4</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>Kd 1 µM 이하</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-14 · BRD4 · D 조건 <span>실측 조회 · Kd 1 µM 이하</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>화합물 구조 후보 찾기</strong><code>ChEMBL_search_similarity</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · CHEMBL1163125 · CHEMBL4740911<br><strong>120 nM</strong> · ChEMBL 활동 22389603 <a href="https://doi.org/10.1016/j.bmcl.2019.03.014">논문 DOI</a></p></li>
+<li><strong>단백질 주석 조회</strong> <code>get_target_annotation</code><ol class="tu-steps"><li><strong>단백질 이름과 종 확인</strong><code>UniProt_get_entry_by_accession</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · UniProt O60885 · Bromodomain-containing protein 4</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>Kd 1 µM 이하</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-15 · BRD4 · C 조건 <span>실측 조회 · Kd 1 µM 초과</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>알려진 화합물 ID 확인</strong><code>ChEMBL_get_molecule</code><span class="tu-cache">새 조회</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">새 조회</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">새 조회</span></li></ol><p class="note">반환 근거 · CHEMBL1163125 · CHEMBL3785971<br><strong>7,400 nM</strong> · ChEMBL 활동 16537710 <a href="https://doi.org/10.1021/acs.jmedchem.5b01267">논문 DOI</a></p></li>
+<li><strong>단백질 주석 조회</strong> <code>get_target_annotation</code><ol class="tu-steps"><li><strong>단백질 이름과 종 확인</strong><code>UniProt_get_entry_by_accession</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · UniProt O60885 · Bromodomain-containing protein 4</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>Kd 1 µM 초과</strong></p>
+        </details>
+<details class="tu-trial">
+          <summary>V2-15 · BRD4 · D 조건 <span>실측 조회 · Kd 1 µM 초과</span></summary>
+          <ol class="tu-events"><li><strong>실측 Kd 조회</strong> <code>lookup_measured_kd</code><ol class="tu-steps"><li><strong>표적 ID 찾기</strong><code>ChEMBL_search_targets</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>알려진 화합물 ID 확인</strong><code>ChEMBL_get_molecule</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>실측 Kd 기록 검색</strong><code>ChEMBL_search_activities</code><span class="tu-cache">저장 응답 재사용</span></li><li><strong>근거 논문 확인</strong><code>ChEMBL_search_documents</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · CHEMBL1163125 · CHEMBL3785971<br><strong>7,400 nM</strong> · ChEMBL 활동 16537710 <a href="https://doi.org/10.1021/acs.jmedchem.5b01267">논문 DOI</a></p></li>
+<li><strong>단백질 주석 조회</strong> <code>get_target_annotation</code><ol class="tu-steps"><li><strong>단백질 이름과 종 확인</strong><code>UniProt_get_entry_by_accession</code><span class="tu-cache">저장 응답 재사용</span></li></ol><p class="note">반환 근거 · UniProt O60885 · Bromodomain-containing protein 4</p></li></ol>
+          <p class="tu-answer">최종 응답 · <strong>Kd 1 µM 초과</strong></p>
+        </details>
+          </div>
+        </details>
+        </div>
+      </section>
+<!-- tooluniverse-flow:end -->
   </main>
   <footer><div class="wrap"><p>Abstain-DTI 러너 초기 실험 기록</p><a href="#overview">맨 위로 ↑</a></div></footer>
   <dialog class="trial-dialog" id="trial-details" aria-labelledby="trial-title" aria-describedby="trial-note">

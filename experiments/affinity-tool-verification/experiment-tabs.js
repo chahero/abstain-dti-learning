@@ -13,7 +13,8 @@
     panels[index].setAttribute('aria-labelledby', tab.id);
   });
 
-  const appendixAnchors = new Set(['candidate-example', 'estimate-baseline', 'estimate-metric', 'judgment-baseline', 'judgment-confidence', 'judgment-note', 'repeat-estimate', 'repeat-judgment']);
+  const appendixAnchors = new Set(['candidate-example', 'estimate-baseline', 'estimate-metric', 'judgment-baseline', 'judgment-confidence', 'judgment-note', 'repeat-estimate', 'repeat-judgment',
+    'tooluniverse-flow', 'tooluniverse-flow-title', 'tab-tooluniverse-flow']);
 
   let selected = 0;
   let pendingScroll = 0;
@@ -24,7 +25,7 @@
       const anchor = decodeURIComponent(location.hash.slice(1));
       if (appendixAnchors.has(anchor)) {
         const appendix = new URL('early-no-tool.html', location.href);
-        appendix.hash = anchor;
+        appendix.hash = anchor === 'tab-tooluniverse-flow' ? 'tooluniverse-flow' : anchor;
         location.replace(appendix.href);
         return;
       }
