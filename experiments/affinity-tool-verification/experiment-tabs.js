@@ -14,7 +14,8 @@
   });
 
   const appendixAnchors = new Set(['candidate-example', 'estimate-baseline', 'estimate-metric', 'judgment-baseline', 'judgment-confidence', 'judgment-note', 'repeat-estimate', 'repeat-judgment',
-    'tooluniverse-flow', 'tooluniverse-flow-title', 'tab-tooluniverse-flow']);
+    'tooluniverse-flow', 'tooluniverse-flow-title', 'tab-tooluniverse-flow',
+    'estimate-cases', 'estimate-masked', 'estimate-masked-cases', 'estimate-masked-title', 'judgment-cases', 'pilot-masked', 'pilot-masked-cases', 'pilot-masked-title', 'pilot-v2-02', 'pilot-v2-03', 'pilot-v2-05', 'pilot-v2-06', 'pilot-v2-14', 'pilot-v2-15', 'tool-pilot-cases']);
 
   let selected = 0;
   let pendingScroll = 0;
