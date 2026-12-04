@@ -397,6 +397,25 @@ footer .wrap { min-height: 64px; display: flex; justify-content: space-between; 
 .repeat-example th:first-child { width: 21%; }
 .repeat-example:not(.candidate-example, .threshold-responses) th:nth-child(2) { width: 46%; }
 .repeat-example td strong { color: var(--accent); }
+.estimate-evidence-grid {
+  display: grid;
+  gap: 12px;
+}
+.experiment-method-steps {
+  padding: 12px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--tone);
+  font-size: .88rem;
+}
+.experiment-method-steps h5 { margin: 0; color: var(--accent); font-size: .96rem; }
+.experiment-method-steps ol { margin: 0; padding-left: 1.45em; }
+.experiment-method-steps h5 + ol { margin-top: 8px; }
+.experiment-method-steps li + li { margin-top: 7px; }
+.experiment-method-steps li::marker { color: var(--accent); font-weight: 700; }
+.experiment-method-steps li p { margin-top: 2px; }
+.repeat-example.estimate-first-round th:nth-child(2) { width: 33%; }
+.estimate-first-round td small { display: block; margin-top: 2px; color: var(--subtle); }
 .candidate-example th:first-child { width: 28%; }
 .candidate-example th:not(:first-child), .candidate-example td { text-align: center; }
 .candidate-example thead small { font-weight: 600; font-size: .91em; }
@@ -426,6 +445,7 @@ footer .wrap { min-height: 64px; display: flex; justify-content: space-between; 
 ul.repeat-takeaways { padding-left: 30px; }
 .repeat-takeaways li + li { margin-top: 4px; }
 @media (min-width: 761px) {
+  .estimate-evidence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .repeat-method-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .repeat-method-flow li + li::before {
     content: "→";
@@ -437,6 +457,8 @@ ul.repeat-takeaways { padding-left: 30px; }
   .repeat-example th, .repeat-example td { padding: 8px 6px; }
   .repeat-example th:first-child { width: 24%; padding-left: 6px; }
   .repeat-example:not(.candidate-example, .threshold-responses) th:nth-child(2) { width: 43%; }
+  .estimate-first-round th:first-child { width: 27%; }
+  .repeat-example.estimate-first-round th:nth-child(2) { width: 29%; }
   .candidate-example th:first-child { width: 28%; }
 }
 
@@ -472,6 +494,21 @@ ul.repeat-takeaways { padding-left: 30px; }
   margin: 0 0 10px;
   font-size: 1.18rem;
   line-height: 1.35;
+}
+.shared-cases > p { color: var(--subtle); font-size: .9rem; }
+.shared-cases-table { margin-top: 10px; }
+.shared-cases-table th:first-child { width: 18%; }
+.shared-cases-table th:nth-child(2) { width: 19%; }
+.shared-cases-table th:nth-child(3) { width: 40%; }
+.shared-cases-table th:nth-child(3), .shared-cases-table td:nth-child(3) { text-align: left; }
+.shared-cases-table th:last-child, .shared-cases-table td:last-child { text-align: right; }
+.shared-cases-table td small {
+  margin-left: .55em;
+  color: var(--subtle);
+  font-size: .78em;
+}
+@media (max-width: 540px) {
+  .shared-cases-table td small { display: block; margin-left: 0; }
 }
 .experiment-record-nav { margin: 0 0 16px; }
 .experiment-record-title {

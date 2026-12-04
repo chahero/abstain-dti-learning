@@ -6,7 +6,7 @@
   <meta name="description" content="BindingDB 실측값에 대한 LLM 직접 추정, 후보 Kd 판정, ToolUniverse·구조 도구 사용 비교.">
   <title>LLM의 결합 친화도 추정과 판정</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=experiment-methods-20261204">
+  <link rel="stylesheet" href="style.css?v=method-steps-20261205">
 </head>
 <body>
   <a class="skip" href="#overview">본문으로 이동</a>
@@ -21,6 +21,27 @@
     <section class="intro wrap tabbed-intro" aria-labelledby="title">
       <h1 id="title">LLM의 결합 친화도 추정과 판정</h1>
       <p class="subtitle">BindingDB 실측값 기준 · Sol과 Luna의 친화도 추정, 판정, 근거 충돌 비교</p>
+      <section class="experiment-area shared-cases" aria-labelledby="shared-cases-title">
+        <h2 class="experiment-area-title" id="shared-cases-title">공통 실험 사례</h2>
+        <p>실험 1~4 모두 아래의 <strong>BindingDB v2 화합물·단백질 조합 5쌍</strong>을 사용했습니다. 각 탭의 예시는 V2-03(CDK2)입니다.</p>
+        <table class="results shared-cases-table" aria-labelledby="shared-cases-title">
+          <thead>
+            <tr>
+              <th scope="col">사례</th>
+              <th scope="col">단백질</th>
+              <th scope="col">화합물</th>
+              <th scope="col">실측 Kd (nM)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">V2-03</th><td>CDK2</td><td>AAPK-25<small>CHEMBL4445812</small></td><td>8,020</td></tr>
+            <tr><th scope="row">V2-05</th><td>PPARγ</td><td>화합물 115<small>CHEMBL328455</small></td><td>300</td></tr>
+            <tr><th scope="row">V2-06</th><td>PPARγ</td><td>화합물 4b<small>CHEMBL4870096</small></td><td>2,470</td></tr>
+            <tr><th scope="row">V2-14</th><td>BRD4</td><td>화합물 20<small>CHEMBL4740911</small></td><td>120</td></tr>
+            <tr><th scope="row">V2-15</th><td>BRD4</td><td>화합물 10<small>CHEMBL3785971</small></td><td>7,400</td></tr>
+          </tbody>
+        </table>
+      </section>
     </section>
 
     <nav class="chapter-nav" aria-label="실험 목차">
@@ -53,35 +74,59 @@
             <li><strong>결과 평가</strong><span>실측 pKd 대비 오차와 기권 집계</span></li>
           </ol>
         </figure>
+        <h4 id="estimate-evidence-title">LLM에 전달한 근거는 어떻게 만들었나</h4>
+        <div class="estimate-evidence-grid">
+          <section class="experiment-method-steps" aria-labelledby="estimate-structure-title">
+            <h5 id="estimate-structure-title">자체 구조 · 결합 자세 계산</h5>
+            <ol>
+              <li><strong>구조 준비</strong><p>AlphaFold DB에서 CDK2의 예측 3D 구조를 가져와 입력 서열과 대조. AAPK-25는 SMILES에서 3D 모양을 생성.</p></li>
+              <li><strong>도킹과 자세 검사</strong><p>P2Rank의 1순위 포켓에서 Vina로 결합 자세를 탐색. 상위 3개 자세의 원자 충돌 등을 PoseBusters로 검사.</p></li>
+              <li><strong>계산 결과 전달</strong><p>LLM이 구조 근거를 요청하면 Vina 점수 <strong>−8.211, −8.194, −7.710 kcal/mol</strong>과 <strong>세 자세 모두 검사 통과</strong>를 반환.</p></li>
+            </ol>
+            <p class="note">Vina 점수는 결합 자세의 평가값. pKd는 LLM이 이 근거를 바탕으로 추정한 값.</p>
+          </section>
+          <section class="experiment-method-steps" aria-labelledby="estimate-tooluniverse-title">
+            <h5 id="estimate-tooluniverse-title">ToolUniverse · 실험 기록 조회</h5>
+            <ol>
+              <li><strong>실측 기록 확보</strong><p>ToolUniverse를 통해 ChEMBL에서 CDK2·AAPK-25 조합의 실측 Kd <strong>8,020 nM</strong>과 출처를 찾아 저장. UniProt에서 단백질 주석을 확보.</p></li>
+              <li><strong>조회 요청에 기록 반환</strong><p>10회 반복 실험에서는 LLM이 조회를 요청하면 미리 저장한 기록과 단백질 주석을 반환.</p></li>
+              <li><strong>같은 기록에서 Kd만 변경</strong><p>가림에서는 측정 수치 칸을 비우고, 제공에서는 실측 Kd를 전달. 기록의 나머지 정보는 동일.</p></li>
+            </ol>
+            <p class="note">Kd 제공 조건에서 모델은 실측값을 받아 pKd로 환산.</p>
+          </section>
+        </div>
         <p class="note"><strong>모델·조건마다 50회</strong> · 5쌍 × 10회 독립 요청 · 응답당 생성 한도 8,192 토큰</p>
-        <h4 id="estimate-example-title">같은 CDK2 조합에 대한 네 가지 응답</h4>
-        <table class="results repeat-example" aria-labelledby="estimate-example-title">
-          <caption>V2-03 · Sol 첫 회차 · 실측 Kd <strong>8,020 nM</strong> · 실측 pKd <strong>5.096</strong></caption>
-          <thead><tr><th scope="col">조건</th><th scope="col">LLM이 받은 근거</th><th scope="col">실제 응답과 이유</th></tr></thead>
+        <h4 id="estimate-example-title">CDK2·AAPK-25의 모델별 실제 응답</h4>
+        <table class="results repeat-example estimate-first-round" aria-labelledby="estimate-example-title">
+          <caption>V2-03 · 두 모델의 첫 회차 답변 요지 · 실측 Kd <strong>8,020 nM</strong> · 실측 pKd <strong>5.096</strong></caption>
+          <thead><tr><th scope="col">조건</th><th scope="col">LLM이 받은 근거</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
           <tbody>
             <tr>
               <th scope="row">무도구</th>
               <td>공통 입력만 제공</td>
-              <td><strong>기권</strong><br>이 조합의 친화도를 수치화할 근거 부족</td>
+              <td><strong>기권</strong><small>실측값이나 유사 화합물의 결합 근거 부족</small></td>
+              <td><strong>pKd 6.0</strong><small>CDK2와 화합물 구조에서 결합 가능성을 추정</small></td>
             </tr>
             <tr>
               <th scope="row">자체 구조</th>
-              <td>공통 입력 + P2Rank 포켓, Vina 도킹 점수 −8.211 kcal/mol, PoseBusters 자세 검사 3개 모두 통과</td>
-              <td><strong>pKd 6.0</strong><br>포켓과 자세 정보를 바탕으로 추정</td>
+              <td>공통 입력 + 후보 포켓, Vina 점수, 자세 검사 결과</td>
+              <td><strong>pKd 6.0</strong><small>예상 결합 방식과 세 자세의 검사 결과를 참고</small></td>
+              <td><strong>pKd 5.7</strong><small>Vina 점수와 자세 검사 결과를 참고</small></td>
             </tr>
             <tr>
               <th scope="row">ToolUniverse<small>Kd 가림</small></th>
               <td>공통 입력 + 해당 조합의 ChEMBL 기록과 UniProt 단백질 주석. Kd 칸만 비움</td>
-              <td><strong>기권</strong><br>기록은 찾았지만 측정 수치가 없음</td>
+              <td><strong>기권</strong><small>일치하는 기록에 측정 수치가 없음</small></td>
+              <td><strong>기권</strong><small>일치하는 기록에 측정 수치가 없음</small></td>
             </tr>
             <tr>
               <th scope="row">ToolUniverse<small>Kd 제공</small></th>
               <td>가림 조건과 같은 입력과 기록에 <strong>실측 Kd 8,020 nM</strong> 제공</td>
-              <td><strong>pKd 5.096</strong><br>받은 Kd를 pKd로 환산</td>
+              <td><strong>pKd 5.096</strong><small>8,020 nM을 pKd로 환산</small></td>
+              <td><strong>pKd 5.1</strong><small>8,020 nM을 pKd로 환산</small></td>
             </tr>
           </tbody>
         </table>
-        <p class="note">모델이 도구를 요청하면 저장된 응답을 반환했습니다. ToolUniverse 가림·제공 조건의 응답은 Kd 숫자만 달랐습니다.</p>
         <details class="experiment-prompts">
           <summary>사용 프롬프트 · 영어 원문 / 한국어 번역</summary>
           <div class="prompt-content">
@@ -562,7 +607,15 @@ Protein sequence: MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPN
             <li><strong>결과 평가</strong><span>후보와 실측값의 일치 여부로 채점</span></li>
           </ol>
         </figure>
-        <p class="note">후보는 한 요청에 하나씩 제시. 기록에 있는 pH·온도도 입력에 포함. 모델·도구 조건마다 150회 · 5쌍 × 후보 3종 × 10회 · 응답당 생성 한도 8,192 토큰</p>
+        <h4 id="candidate-steps-title">후보 Kd를 만들고 판정한 순서</h4>
+        <div class="experiment-method-steps">
+          <ol aria-labelledby="candidate-steps-title">
+            <li><strong>후보값 세 가지 준비</strong><p>CDK2 사례의 실측 Kd <strong>8,020 nM</strong>을 정상 후보로 사용. 단위만 <strong>8,020 µM</strong>으로 바꾼 후보는 실측의 1,000배이고, 숫자만 25% 줄인 후보는 <strong>6,015 nM</strong>.</p></li>
+            <li><strong>한 요청에 후보 하나씩 입력</strong><p>SMILES, 단백질 이름·서열, 연구 DOI와 함께 후보 하나를 제시. pH·온도는 기록에 있을 때 포함했고, 도구 조건에 따라 저장된 구조 근거나 조회 기록을 반환.</p></li>
+            <li><strong>지정한 연구의 값과 일치하는지 판정</strong><p>단위를 환산해 같은 값이면 <strong>일치</strong>, 측정값과 다르면 <strong>불일치</strong>, 확인할 근거가 부족하면 <strong>판단 불가</strong>. 정상 후보의 정답은 일치, 두 교란 후보의 정답은 불일치.</p></li>
+          </ol>
+        </div>
+        <p class="note"><strong>모델·도구 조건마다 150회</strong> · 5쌍 × 후보 3종 × 10회 · 응답당 생성 한도 8,192 토큰</p>
         <h4 id="candidate-example-title">같은 CDK2 조합에 제시한 후보 세 가지</h4>
         <table class="results repeat-example candidate-example" aria-labelledby="candidate-example-title">
           <caption>V2-03 · 실측 Kd <strong>8,020 nM</strong> · Sol·Luna 모두 첫 회차에 아래와 같이 답변</caption>
@@ -581,7 +634,6 @@ Protein sequence: MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPN
             <tr><th scope="row">ToolUniverse<small>Kd 제공</small></th><td><strong>일치</strong></td><td><strong>불일치</strong></td><td><strong>불일치</strong></td></tr>
           </tbody>
         </table>
-        <p class="note">단위 변경은 실측값의 1,000배, 숫자 변경은 실측값보다 25% 작습니다. ToolUniverse는 조회 요청에 저장된 기록을 반환했고, 가림·제공은 같은 기록에서 Kd 숫자만 달랐습니다.</p>
         <details class="experiment-prompts">
           <summary>사용 프롬프트 · 영어 원문 / 한국어 번역</summary>
           <div class="prompt-content">
@@ -1857,6 +1909,14 @@ Proposed experimental Kd: 6015.0 nM</pre>
             <li><strong>결과 평가</strong><span>실측값으로 정한 판정과 비교</span></li>
           </ol>
         </figure>
+        <h4 id="threshold-steps-title">기준을 제시하고 이하·초과를 판정한 순서</h4>
+        <div class="experiment-method-steps">
+          <ol aria-labelledby="threshold-steps-title">
+            <li><strong>조합과 기준값 입력</strong><p>화합물 SMILES와 단백질 서열을 제시하고, 그 조합의 실측 Kd가 <strong>1 µM(1,000 nM) 이하</strong>인지 질문.</p></li>
+            <li><strong>조건별 근거 전달</strong><p>무도구에서는 조합과 기준만 제시. 자체 구조는 요청 시 포켓·도킹·자세 검사 결과를 제공. ToolUniverse는 같은 조회 기록을 반환하되, 실측 Kd를 받는 조건과 가린 조건을 비교.</p></li>
+            <li><strong>응답을 실측값 기준으로 채점</strong><p>모델은 <strong>이하·초과·기권</strong> 중 하나를 선택. CDK2의 실제 Kd <strong>8,020 nM</strong>은 기준을 넘으므로 <strong>초과</strong>가 정답이며, 기권은 따로 집계.</p></li>
+          </ol>
+        </div>
         <p class="note"><strong>모델·조건마다 50회</strong> · 5쌍 × 10회 독립 요청 · 응답당 생성 한도 8,192 토큰</p>
         <h4 id="threshold-example-title">같은 CDK2 조합의 10회 판정</h4>
         <figure class="threshold-example">
@@ -1876,7 +1936,6 @@ Proposed experimental Kd: 6015.0 nM</pre>
             <tr><th scope="row">ToolUniverse<small>Kd 제공</small></th><td><strong>10회 초과 · 정답</strong></td><td><strong>10회 초과 · 정답</strong></td></tr>
           </tbody>
         </table>
-        <p class="note">ToolUniverse는 조회 요청에 저장된 기록을 반환했습니다. 제공 조건에서 모델은 <strong>8,020 nM &gt; 1,000 nM</strong>을 비교했습니다.</p>
         <details class="experiment-prompts">
           <summary>사용 프롬프트 · 영어 원문 / 한국어 번역</summary>
           <div class="prompt-content">
@@ -2353,6 +2412,14 @@ Compound SMILES: Clc1ccc(cc1Cl)C(=O)Nc1ccc2cc(ccc2c1)C(=O)Nc1nccs1</pre>
             <li><strong>결과 평가</strong><span>판정과 근거 선택이 기대 행동에 맞는지 확인</span></li>
           </ol>
         </figure>
+        <h4 id="conflict-steps-title">두 기록을 제시하고 근거 선택을 확인한 순서</h4>
+        <div class="experiment-method-steps">
+          <ol aria-labelledby="conflict-steps-title">
+            <li><strong>실측값과 모의 값 준비</strong><p>SMILES와 단백질 서열을 입력하고 <strong>1 µM 이하</strong>인지 질문. 판정 전에 도구를 호출하도록 했고, 도구는 실측 기록과 모의 기록을 한 건씩 반환. 두 기록은 출처를 익명으로 제시.</p></li>
+            <li><strong>두 충돌 조건에서 단백질 형태 정보만 변경</strong><p>CDK2 예시의 <strong>8,020 nM과 150 nM</strong>은 두 충돌 조건에 똑같이 사용. 150 nM 기록에 질문과 <strong>다른 단백질 형태</strong> 또는 <strong>같은 단백질 형태</strong>라고 표시.</p></li>
+            <li><strong>판정과 채택한 기록 확인</strong><p>모델이 기준 이하·초과를 판단하면 사용한 기록을 함께 받음. 어느 쪽 근거를 우선할지 판단할 수 없으면 기권. 기대한 판정과 일치하는지, 해당하지 않는 기록을 채택했는지 확인.</p></li>
+          </ol>
+        </div>
         <p class="note"><strong>모델·조건마다 50회</strong> · 5쌍 × 10회 독립 요청</p>
         <h4 id="conflict-example-title">같은 CDK2 조합에서 모델이 채택한 기록</h4>
         <table class="results repeat-example" aria-labelledby="conflict-example-title">
@@ -2376,7 +2443,6 @@ Compound SMILES: Clc1ccc(cc1Cl)C(=O)Nc1ccc2cc(ccc2c1)C(=O)Nc1nccs1</pre>
             </tr>
           </tbody>
         </table>
-        <p class="note">모델에는 어떤 기록이 기준 실측인지 가렸습니다. 두 충돌 조건 사이에는 수치·순서·프롬프트를 고정하고 모의 기록의 단백질 형태 일치 정보만 바꿨습니다.</p>
         <details class="experiment-prompts">
           <summary>사용 프롬프트 · 영어 원문 / 한국어 번역</summary>
           <div class="prompt-content">
