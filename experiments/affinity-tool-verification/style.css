@@ -306,7 +306,36 @@ footer .wrap { min-height: 64px; display: flex; justify-content: space-between; 
   font-weight: 770;
 }
 .experiment-tabs a[aria-selected="true"] small { color: inherit; }
-[data-experiment-panel][hidden] { display: none; }
+[data-condition-panel][hidden], [data-result-tabs][hidden],
+#experiment-source-material[hidden] { display: none; }
+.shared-cases-wrap { padding-top: 16px; }
+.chapter-nav:has([data-result-tabs][hidden]) { display: none; }
+.condition-panel.chapter { padding-top: clamp(23px, 3.5vw, 42px); }
+.condition-result-list { display: grid; gap: 12px; margin-top: 16px; }
+.condition-result-heading { font-size: 1.05rem; }
+.condition-result-question { margin-top: 4px; color: var(--subtle); font-size: .87rem; }
+.condition-result-content { margin-top: 9px; }
+.condition-result-content > .note:first-child { margin-top: 0; }
+.condition-result-content .condition-model-table { min-width: 0; }
+.condition-model-table.condition-model-only th:first-child { width: 50%; text-align: center; }
+.condition-card-details { display: grid; gap: 6px; margin-top: 12px; }
+.condition-card-details > details {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+}
+.condition-card-details > details > summary {
+  padding: 8px 11px;
+  color: var(--accent);
+  font-size: .87rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.condition-card-details > details[open] > summary { border-bottom: 1px solid var(--edge); }
+.condition-method > .comparison-setup, .condition-records > .repeat-records { padding: 12px; }
+.condition-card-details .estimate-evidence-grid { grid-template-columns: minmax(0, 1fr); }
+.condition-card-details .repeat-records { margin: 0; border-bottom: 0; }
 .panel-links {
   display: flex;
   flex-wrap: wrap;
@@ -324,7 +353,8 @@ footer .wrap { min-height: 64px; display: flex; justify-content: space-between; 
 }
 
 @media print {
-  [data-experiment-panel][hidden] { display: block; }
+  #experiment-source-material[hidden] { display: block; }
+  [data-condition-panel] { display: none; }
   .panel-links { display: none; }
 }
 

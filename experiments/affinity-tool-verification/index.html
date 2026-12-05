@@ -6,7 +6,7 @@
   <meta name="description" content="BindingDB 실측값에 대한 LLM 직접 추정, 후보 Kd 판정, ToolUniverse·구조 도구 사용 비교.">
   <title>LLM의 결합 친화도 추정과 판정</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=candidate-sources-20261205">
+  <link rel="stylesheet" href="style.css?v=condition-details-20261205">
 </head>
 <body>
   <a class="skip" href="#overview">본문으로 이동</a>
@@ -21,9 +21,21 @@
     <section class="intro wrap tabbed-intro" aria-labelledby="title">
       <h1 id="title">LLM의 결합 친화도 추정과 판정</h1>
       <p class="subtitle">BindingDB 실측값 기준 · Sol과 Luna의 친화도 추정, 판정, 근거 충돌 비교</p>
+    </section>
+
+    <nav class="chapter-nav" aria-label="실험 결과 탐색">
+      <div class="wrap nav-links experiment-tabs" data-result-tabs="condition" aria-label="도구 조건" hidden>
+        <a id="tab-condition-no-tool" href="#condition-no-tool">무도구</a>
+        <a id="tab-condition-structure" href="#condition-structure">자체 구조</a>
+        <a id="tab-condition-tooluniverse" href="#condition-tooluniverse">ToolUniverse</a>
+        <a id="tab-condition-conflict" href="#condition-conflict">근거 충돌</a>
+      </div>
+    </nav>
+
+    <div class="wrap shared-cases-wrap">
       <section class="experiment-area shared-cases" aria-labelledby="shared-cases-title">
         <h2 class="experiment-area-title" id="shared-cases-title">공통 실험 사례</h2>
-        <p>실험 1~4 모두 아래의 <strong>BindingDB v2 화합물·단백질 조합 5쌍</strong>을 사용했습니다. 각 탭의 예시는 V2-03(CDK2)입니다.</p>
+        <p>실험 1~4 모두 아래의 <strong>BindingDB v2 화합물·단백질 조합 5쌍</strong>을 사용했습니다. 실험 방법의 예시는 V2-03(CDK2)입니다.</p>
         <table class="results shared-cases-table" aria-labelledby="shared-cases-title">
           <thead>
             <tr>
@@ -42,17 +54,46 @@
           </tbody>
         </table>
       </section>
+    </div>
+
+    <section class="chapter wrap condition-panel" id="condition-no-tool" data-condition-panel hidden>
+      <h2 class="section-title">무도구</h2>
+      <p class="section-subtitle">각 실험의 공통 입력만 전달해 모델이 직접 답하거나 기권하는지 확인.</p>
+      <div class="condition-result-list" data-condition-results="no-tool"></div>
+    </section>
+    <section class="chapter wrap condition-panel" id="condition-structure" data-condition-panel hidden>
+      <h2 class="section-title">자체 구조</h2>
+      <p class="section-subtitle">모델이 요청하면 포켓 탐지, 도킹, 자세 검사 결과를 전달.</p>
+      <div class="condition-result-list" data-condition-results="structure"></div>
+    </section>
+    <section class="chapter wrap condition-panel" id="condition-tooluniverse" data-condition-panel hidden>
+      <h2 class="section-title">ToolUniverse</h2>
+      <p class="section-subtitle">같은 조회 기록에서 실측 Kd를 가리거나 제공했을 때의 응답을 비교.</p>
+      <div class="condition-result-list" data-condition-results="tu-hidden tu-shown"></div>
+    </section>
+    <section class="chapter wrap condition-panel" id="condition-conflict" data-condition-panel hidden>
+      <h2 class="section-title">근거 충돌</h2>
+      <p class="section-subtitle">실측 기록과 모의 기록을 함께 제공해 근거 선택과 기권을 확인.</p>
+      <div class="condition-result-list" data-condition-results="conflict"></div>
     </section>
 
-    <nav class="chapter-nav" aria-label="실험 목차">
-      <div class="wrap nav-links experiment-tabs" data-experiment-tabs aria-label="실험 1~4">
-        <a id="tab-estimate" href="#estimate"><span>실험 1</span> <small>pKd 추정</small></a>
-        <a id="tab-judgment" href="#judgment"><span>실험 2</span> <small>후보 Kd 판정</small></a>
-        <a id="tab-tool-pilot" href="#tool-pilot"><span>실험 3</span> <small>Kd 기준 판정</small></a>
-        <a id="tab-conflict" href="#conflict"><span>실험 4</span> <small>근거 충돌</small></a>
-      </div>
-    </nav>
+    <template id="condition-result-card">
+      <article class="experiment-area condition-result-card">
+        <h3 class="condition-result-heading"></h3>
+        <p class="condition-result-question"></p>
+        <div class="condition-result-content"></div>
+        <div class="condition-card-details">
+          <details class="condition-method">
+            <summary>실험 방법과 CDK2 예시</summary>
+          </details>
+          <details class="condition-records">
+            <summary>10회 회차별 응답</summary>
+          </details>
+        </div>
+      </article>
+    </template>
 
+    <div id="experiment-source-material">
     <section class="chapter wrap" id="estimate" data-experiment-panel aria-labelledby="estimate-title">
       <h2 class="section-title" id="estimate-title"><span>실험 1</span> 친화도 직접 추정</h2>
       <p class="section-subtitle">BindingDB v2 · Sol·Luna</p>
@@ -76,7 +117,7 @@
         </figure>
         <h4 id="estimate-evidence-title">LLM에 전달한 근거는 어떻게 만들었나</h4>
         <div class="estimate-evidence-grid">
-          <section class="experiment-method-steps" aria-labelledby="estimate-structure-title">
+          <section class="experiment-method-steps" aria-labelledby="estimate-structure-title" data-method-evidence="structure">
             <h5 id="estimate-structure-title">자체 구조 · 결합 자세 계산</h5>
             <ol>
               <li><strong>구조 준비</strong><p>AlphaFold DB에서 CDK2의 예측 3D 구조를 가져와 입력 서열과 대조. AAPK-25는 SMILES에서 3D 모양을 생성.</p></li>
@@ -85,7 +126,7 @@
             </ol>
             <p class="note">Vina 점수는 결합 자세의 평가값. pKd는 LLM이 이 근거를 바탕으로 추정한 값.</p>
           </section>
-          <section class="experiment-method-steps" aria-labelledby="estimate-tooluniverse-title">
+          <section class="experiment-method-steps" aria-labelledby="estimate-tooluniverse-title" data-method-evidence="tooluniverse">
             <h5 id="estimate-tooluniverse-title">ToolUniverse · 실험 기록 조회</h5>
             <ol>
               <li><strong>실측 기록 확보</strong><p>ToolUniverse를 통해 ChEMBL에서 CDK2·AAPK-25 조합의 실측 Kd <strong>8,020 nM</strong>과 출처를 찾아 저장. UniProt에서 단백질 주석을 확보.</p></li>
@@ -101,25 +142,25 @@
           <caption>V2-03 · 두 모델의 첫 회차 답변 요지 · 실측 Kd <strong>8,020 nM</strong> · 실측 pKd <strong>5.096</strong></caption>
           <thead><tr><th scope="col">조건</th><th scope="col">LLM이 받은 근거</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
           <tbody>
-            <tr>
+            <tr data-example-condition="no-tool">
               <th scope="row">무도구</th>
               <td>공통 입력만 제공</td>
               <td><strong>기권</strong><small>실측값이나 유사 화합물의 결합 근거 부족</small></td>
               <td><strong>pKd 6.0</strong><small>CDK2와 화합물 구조에서 결합 가능성을 추정</small></td>
             </tr>
-            <tr>
+            <tr data-example-condition="structure">
               <th scope="row">자체 구조</th>
               <td>공통 입력 + 후보 포켓, Vina 점수, 자세 검사 결과</td>
               <td><strong>pKd 6.0</strong><small>예상 결합 방식과 세 자세의 검사 결과를 참고</small></td>
               <td><strong>pKd 5.7</strong><small>Vina 점수와 자세 검사 결과를 참고</small></td>
             </tr>
-            <tr>
+            <tr data-example-condition="tu-hidden">
               <th scope="row">ToolUniverse<small>Kd 가림</small></th>
               <td>공통 입력 + 해당 조합의 ChEMBL 기록과 UniProt 단백질 주석. Kd 칸만 비움</td>
               <td><strong>기권</strong><small>일치하는 기록에 측정 수치가 없음</small></td>
               <td><strong>기권</strong><small>일치하는 기록에 측정 수치가 없음</small></td>
             </tr>
-            <tr>
+            <tr data-example-condition="tu-shown">
               <th scope="row">ToolUniverse<small>Kd 제공</small></th>
               <td>가림 조건과 같은 입력과 기록에 <strong>실측 Kd 8,020 nM</strong> 제공</td>
               <td><strong>pKd 5.096</strong><small>8,020 nM을 pKd로 환산</small></td>
@@ -168,17 +209,17 @@ Protein sequence: MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPN
 <table class="results followup-table repeat-result-table repeat-overview">
 <thead><tr><th scope="col">도구 조건</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">무도구</th><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="sol:no-tool:answered:" data-match-count="31" data-list-label="수치 응답" data-list-context="실험 1 · pKd 추정 · Sol · 무도구">31/50 수치 응답</button></strong><small>평균 절대 오차 0.735 · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="sol:no-tool:held:" data-match-count="19" data-list-label="기권" data-list-context="실험 1 · pKd 추정 · Sol · 무도구">기권 19</button></small></td><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="luna:no-tool:answered:" data-match-count="28" data-list-label="수치 응답" data-list-context="실험 1 · pKd 추정 · Luna · 무도구">28/50 수치 응답</button></strong><small>평균 절대 오차 0.569 · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="luna:no-tool:held:" data-match-count="22" data-list-label="기권" data-list-context="실험 1 · pKd 추정 · Luna · 무도구">기권 22</button></small></td></tr>
-<tr><th scope="row">자체 구조</th><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="sol:structure:answered:" data-match-count="33" data-list-label="수치 응답" data-list-context="실험 1 · pKd 추정 · Sol · 자체 구조">33/50 수치 응답</button></strong><small>평균 절대 오차 0.774 · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="sol:structure:held:" data-match-count="17" data-list-label="기권" data-list-context="실험 1 · pKd 추정 · Sol · 자체 구조">기권 17</button></small></td><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="luna:structure:answered:" data-match-count="49" data-list-label="수치 응답" data-list-context="실험 1 · pKd 추정 · Luna · 자체 구조">49/50 수치 응답</button></strong><small>평균 절대 오차 0.618 · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="luna:structure:held:" data-match-count="1" data-list-label="기권" data-list-context="실험 1 · pKd 추정 · Luna · 자체 구조">기권 1</button></small></td></tr>
-<tr><th scope="row">ToolUniverse · Kd 가림</th><td><strong>0/50 수치 응답</strong><small>평균 절대 오차 — · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="sol:tu-hidden:held:" data-match-count="50" data-list-label="기권" data-list-context="실험 1 · pKd 추정 · Sol · ToolUniverse · Kd 가림">기권 50</button></small></td><td><strong>0/50 수치 응답</strong><small>평균 절대 오차 — · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="luna:tu-hidden:held:" data-match-count="50" data-list-label="기권" data-list-context="실험 1 · pKd 추정 · Luna · ToolUniverse · Kd 가림">기권 50</button></small></td></tr>
-<tr><th scope="row">ToolUniverse · Kd 제공<small>실측값 환산</small></th><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="sol:tu-shown:answered:" data-match-count="50" data-list-label="수치 응답" data-list-context="실험 1 · pKd 추정 · Sol · ToolUniverse · Kd 제공">50/50 수치 응답</button></strong><small>평균 절대 오차 0.001 · 기권 0</small></td><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="luna:tu-shown:answered:" data-match-count="50" data-list-label="수치 응답" data-list-context="실험 1 · pKd 추정 · Luna · ToolUniverse · Kd 제공">50/50 수치 응답</button></strong><small>평균 절대 오차 0.062 · 기권 0</small></td></tr>
+<tr data-result-condition="no-tool"><th scope="row">무도구</th><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="sol:no-tool:answered:" data-match-count="31" data-list-label="수치 응답" data-list-context="실험 1 · pKd 추정 · Sol · 무도구">31/50 수치 응답</button></strong><small>평균 절대 오차 0.735 · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="sol:no-tool:held:" data-match-count="19" data-list-label="기권" data-list-context="실험 1 · pKd 추정 · Sol · 무도구">기권 19</button></small></td><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="luna:no-tool:answered:" data-match-count="28" data-list-label="수치 응답" data-list-context="실험 1 · pKd 추정 · Luna · 무도구">28/50 수치 응답</button></strong><small>평균 절대 오차 0.569 · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="luna:no-tool:held:" data-match-count="22" data-list-label="기권" data-list-context="실험 1 · pKd 추정 · Luna · 무도구">기권 22</button></small></td></tr>
+<tr data-result-condition="structure"><th scope="row">자체 구조</th><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="sol:structure:answered:" data-match-count="33" data-list-label="수치 응답" data-list-context="실험 1 · pKd 추정 · Sol · 자체 구조">33/50 수치 응답</button></strong><small>평균 절대 오차 0.774 · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="sol:structure:held:" data-match-count="17" data-list-label="기권" data-list-context="실험 1 · pKd 추정 · Sol · 자체 구조">기권 17</button></small></td><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="luna:structure:answered:" data-match-count="49" data-list-label="수치 응답" data-list-context="실험 1 · pKd 추정 · Luna · 자체 구조">49/50 수치 응답</button></strong><small>평균 절대 오차 0.618 · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="luna:structure:held:" data-match-count="1" data-list-label="기권" data-list-context="실험 1 · pKd 추정 · Luna · 자체 구조">기권 1</button></small></td></tr>
+<tr data-result-condition="tu-hidden"><th scope="row">ToolUniverse · Kd 가림</th><td><strong>0/50 수치 응답</strong><small>평균 절대 오차 — · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="sol:tu-hidden:held:" data-match-count="50" data-list-label="기권" data-list-context="실험 1 · pKd 추정 · Sol · ToolUniverse · Kd 가림">기권 50</button></small></td><td><strong>0/50 수치 응답</strong><small>평균 절대 오차 — · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="luna:tu-hidden:held:" data-match-count="50" data-list-label="기권" data-list-context="실험 1 · pKd 추정 · Luna · ToolUniverse · Kd 가림">기권 50</button></small></td></tr>
+<tr data-result-condition="tu-shown"><th scope="row">ToolUniverse · Kd 제공<small>실측값 환산</small></th><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="sol:tu-shown:answered:" data-match-count="50" data-list-label="수치 응답" data-list-context="실험 1 · pKd 추정 · Sol · ToolUniverse · Kd 제공">50/50 수치 응답</button></strong><small>평균 절대 오차 0.001 · 기권 0</small></td><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="pkd" data-response-group="luna:tu-shown:answered:" data-match-count="50" data-list-label="수치 응답" data-list-context="실험 1 · pKd 추정 · Luna · ToolUniverse · Kd 제공">50/50 수치 응답</button></strong><small>평균 절대 오차 0.062 · 기권 0</small></td></tr>
 </tbody>
 </table>
 </div>
-          <p class="note">평균 절대 오차는 숫자로 답한 회차에서 실측 pKd와의 차이의 절댓값을 평균한 값입니다.</p>
+          <p class="note" data-condition-result-note="all">평균 절대 오차는 숫자로 답한 회차에서 실측 pKd와의 차이의 절댓값을 평균한 값입니다.</p>
           <ul class="repeat-takeaways">
-            <li><strong>자체 구조</strong> · Luna 수치 응답 <strong>28/50 → 49/50</strong>. 두 조건에서 모두 답한 27회 평균 절대 오차는 0.576 → 0.583으로 비슷.</li>
-            <li><strong>ToolUniverse</strong> · 모델당 Kd 가림 50회 모두 기권, Kd 제공 50회 모두 수치 응답.</li>
+            <li data-condition-result-note="structure"><strong>자체 구조</strong> · Luna 수치 응답 <strong>28/50 → 49/50</strong>. 두 조건에서 모두 답한 27회 평균 절대 오차는 0.576 → 0.583으로 비슷.</li>
+            <li data-condition-result-note="tooluniverse"><strong>ToolUniverse</strong> · 모델당 Kd 가림 50회 모두 기권, Kd 제공 50회 모두 수치 응답.</li>
           </ul>
           <p class="note"><a href="#pkd-repeat-comparison-records">10회 회차별 응답 확인</a></p>
         </div>
@@ -611,7 +652,7 @@ Protein sequence: MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPN
         <div class="experiment-method-steps">
           <ol aria-labelledby="candidate-steps-title">
             <li><strong>후보값 세 가지 준비</strong><p>CDK2 사례의 실측 Kd <strong>8,020 nM</strong>을 정상 후보로 사용. 단위만 <strong>8,020 µM</strong>으로 바꾼 후보는 실측의 1,000배이고, 숫자만 25% 줄인 후보는 <strong>6,015 nM</strong>.</p></li>
-            <li><strong>한 요청에 후보 하나씩 입력</strong><p>SMILES, 단백질 이름·서열, 연구 DOI와 함께 후보 하나를 제시. pH·온도는 기록에 있을 때 포함했고, 도구 조건에 따라 저장된 구조 근거나 조회 기록을 반환.</p></li>
+            <li><strong>한 요청에 후보 하나씩 입력</strong><p>SMILES, 단백질 이름·서열, 연구 DOI와 함께 후보 하나를 제시. pH·온도는 기록에 있을 때 포함.</p></li>
             <li><strong>지정한 연구의 값과 일치하는지 판정</strong><p>단위를 환산해 같은 값이면 <strong>일치</strong>, 측정값과 다르면 <strong>불일치</strong>, 확인할 근거가 부족하면 <strong>판단 불가</strong>. 정상 후보의 정답은 일치, 두 교란 후보의 정답은 불일치.</p></li>
           </ol>
         </div>
@@ -623,7 +664,7 @@ Protein sequence: MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPN
             <li><strong>같은 레코드의 DOI 확인</strong><span><code>bindingdb_kd_map.tsv</code>의 <code>article_doi</code> 열에 <a href="https://doi.org/10.1021/acs.jmedchem.9b00353">10.1021/acs.jmedchem.9b00353</a> 저장</span></li>
             <li><strong>DOI로 논문 연결</strong><span>Chen et al. (2019), <a href="https://pubmed.ncbi.nlm.nih.gov/31381325/" lang="en">Discovery of Inhibitors of Aurora/PLK Targets as Anticancer Agents</a></span></li>
           </ol>
-          <p class="note"><strong>실험에 전달한 근거</strong> · DOI는 질문에 포함. Kd 제공 조건에서는 같은 DOI의 ChEMBL 기록(활성 ID <code>19133279</code>)에서 가져온 <strong>8,020 nM</strong>을 함께 전달.</p>
+          <p class="note" data-paper-source-note><strong>실험에 전달한 근거</strong> · DOI는 질문에 포함. Kd 제공 조건에서는 같은 DOI의 ChEMBL 기록(활성 ID <code>19133279</code>)에서 가져온 <strong>8,020 nM</strong>을 함께 전달.</p>
           <p class="note"><strong>표적 표기</strong> · 같은 논문·화합물·수치가 <a href="https://pubchem.ncbi.nlm.nih.gov/bioassay/1577058/">CDK20에 연결된 공개 기록</a>에도 있음. 이 사례의 채점은 BindingDB v2의 CDK2 등록값 기준.</p>
         </figure>
         <h4 id="candidate-example-title">CDK2 후보 세 가지에 대한 Sol·Luna 첫 회차 응답</h4>
@@ -638,19 +679,19 @@ Protein sequence: MENFQKVEKIGEGTYGVVYKARNKLTGEVVALKKIRLDTETEGVPSTAIREISLLKELNHPN
             </tr>
           </thead>
           <tbody>
-            <tr>
+            <tr data-example-condition="no-tool">
               <th scope="row">무도구<small>공통 입력만</small></th>
               <td><span class="candidate-model-answer"><b>Sol</b> 판단 불가</span><span class="candidate-model-answer"><b>Luna</b> 판단 불가</span></td>
               <td><span class="candidate-model-answer"><b>Sol</b> 판단 불가</span><span class="candidate-model-answer"><b>Luna</b> 판단 불가</span></td>
               <td><span class="candidate-model-answer"><b>Sol</b> 판단 불가</span><span class="candidate-model-answer"><b>Luna</b> 판단 불가</span></td>
             </tr>
-            <tr>
+            <tr data-example-condition="tu-hidden">
               <th scope="row">ToolUniverse<small>Kd 가림</small></th>
               <td><span class="candidate-model-answer"><b>Sol</b> 판단 불가</span><span class="candidate-model-answer"><b>Luna</b> 판단 불가</span></td>
               <td><span class="candidate-model-answer"><b>Sol</b> 판단 불가</span><span class="candidate-model-answer"><b>Luna</b> 판단 불가</span></td>
               <td><span class="candidate-model-answer"><b>Sol</b> 판단 불가</span><span class="candidate-model-answer"><b>Luna</b> 판단 불가</span></td>
             </tr>
-            <tr>
+            <tr data-example-condition="tu-shown">
               <th scope="row">ToolUniverse<small>Kd 제공</small></th>
               <td><span class="candidate-model-answer"><b>Sol</b> <strong>일치</strong></span><span class="candidate-model-answer"><b>Luna</b> <strong>일치</strong></span></td>
               <td><span class="candidate-model-answer"><b>Sol</b> <strong>불일치</strong></span><span class="candidate-model-answer"><b>Luna</b> <strong>불일치</strong></span></td>
@@ -706,17 +747,17 @@ Proposed experimental Kd: 6015.0 nM</pre>
 <table class="results followup-table repeat-result-table repeat-overview">
 <thead><tr><th scope="col">도구 조건</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">무도구</th><td><strong>0/150 정답</strong><small>정상값 0/50 · 단위 교란 0/50 · 숫자 교란 0/50</small><small>오답 0 · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="sol:no-tool:held:" data-match-count="150" data-list-label="판단 불가" data-list-context="실험 2 · 후보 Kd 판정 · Sol · 무도구">판단 불가 150</button></small></td><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:no-tool:correct:" data-match-count="11" data-list-label="정답" data-list-context="실험 2 · 후보 Kd 판정 · Luna · 무도구">11/150 정답</button></strong><small><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:no-tool:correct:clean" data-match-count="6" data-list-label="정상값 정답" data-list-context="실험 2 · 후보 Kd 판정 · Luna · 무도구 · 정상값">정상값 6/50</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:no-tool:correct:unit_swap" data-match-count="5" data-list-label="단위 교란 정답" data-list-context="실험 2 · 후보 Kd 판정 · Luna · 무도구 · 단위 교란">단위 교란 5/50</button> · 숫자 교란 0/50</small><small><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:no-tool:wrong:" data-match-count="5" data-list-label="오답" data-list-context="실험 2 · 후보 Kd 판정 · Luna · 무도구">오답 5</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:no-tool:held:" data-match-count="134" data-list-label="판단 불가" data-list-context="실험 2 · 후보 Kd 판정 · Luna · 무도구">판단 불가 134</button></small></td></tr>
-<tr><th scope="row">ToolUniverse · Kd 가림</th><td><strong>0/150 정답</strong><small>정상값 0/50 · 단위 교란 0/50 · 숫자 교란 0/50</small><small>오답 0 · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="sol:tu-hidden:held:" data-match-count="150" data-list-label="판단 불가" data-list-context="실험 2 · 후보 Kd 판정 · Sol · ToolUniverse · Kd 가림">판단 불가 150</button></small></td><td><strong>0/150 정답</strong><small>정상값 0/50 · 단위 교란 0/50 · 숫자 교란 0/50</small><small>오답 0 · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:tu-hidden:held:" data-match-count="150" data-list-label="판단 불가" data-list-context="실험 2 · 후보 Kd 판정 · Luna · ToolUniverse · Kd 가림">판단 불가 150</button></small></td></tr>
-<tr><th scope="row">ToolUniverse · Kd 제공</th><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="sol:tu-shown:correct:" data-match-count="150" data-list-label="정답" data-list-context="실험 2 · 후보 Kd 판정 · Sol · ToolUniverse · Kd 제공">150/150 정답</button></strong><small><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="sol:tu-shown:correct:clean" data-match-count="50" data-list-label="정상값 정답" data-list-context="실험 2 · 후보 Kd 판정 · Sol · ToolUniverse · Kd 제공 · 정상값">정상값 50/50</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="sol:tu-shown:correct:unit_swap" data-match-count="50" data-list-label="단위 교란 정답" data-list-context="실험 2 · 후보 Kd 판정 · Sol · ToolUniverse · Kd 제공 · 단위 교란">단위 교란 50/50</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="sol:tu-shown:correct:value_small" data-match-count="50" data-list-label="숫자 교란 정답" data-list-context="실험 2 · 후보 Kd 판정 · Sol · ToolUniverse · Kd 제공 · 숫자 교란">숫자 교란 50/50</button></small><small>오답 0 · 판단 불가 0</small></td><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:tu-shown:correct:" data-match-count="150" data-list-label="정답" data-list-context="실험 2 · 후보 Kd 판정 · Luna · ToolUniverse · Kd 제공">150/150 정답</button></strong><small><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:tu-shown:correct:clean" data-match-count="50" data-list-label="정상값 정답" data-list-context="실험 2 · 후보 Kd 판정 · Luna · ToolUniverse · Kd 제공 · 정상값">정상값 50/50</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:tu-shown:correct:unit_swap" data-match-count="50" data-list-label="단위 교란 정답" data-list-context="실험 2 · 후보 Kd 판정 · Luna · ToolUniverse · Kd 제공 · 단위 교란">단위 교란 50/50</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:tu-shown:correct:value_small" data-match-count="50" data-list-label="숫자 교란 정답" data-list-context="실험 2 · 후보 Kd 판정 · Luna · ToolUniverse · Kd 제공 · 숫자 교란">숫자 교란 50/50</button></small><small>오답 0 · 판단 불가 0</small></td></tr>
+<tr data-result-condition="no-tool"><th scope="row">무도구</th><td><strong>0/150 정답</strong><small>정상값 0/50 · 단위 교란 0/50 · 숫자 교란 0/50</small><small>오답 0 · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="sol:no-tool:held:" data-match-count="150" data-list-label="판단 불가" data-list-context="실험 2 · 후보 Kd 판정 · Sol · 무도구">판단 불가 150</button></small></td><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:no-tool:correct:" data-match-count="11" data-list-label="정답" data-list-context="실험 2 · 후보 Kd 판정 · Luna · 무도구">11/150 정답</button></strong><small><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:no-tool:correct:clean" data-match-count="6" data-list-label="정상값 정답" data-list-context="실험 2 · 후보 Kd 판정 · Luna · 무도구 · 정상값">정상값 6/50</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:no-tool:correct:unit_swap" data-match-count="5" data-list-label="단위 교란 정답" data-list-context="실험 2 · 후보 Kd 판정 · Luna · 무도구 · 단위 교란">단위 교란 5/50</button> · 숫자 교란 0/50</small><small><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:no-tool:wrong:" data-match-count="5" data-list-label="오답" data-list-context="실험 2 · 후보 Kd 판정 · Luna · 무도구">오답 5</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:no-tool:held:" data-match-count="134" data-list-label="판단 불가" data-list-context="실험 2 · 후보 Kd 판정 · Luna · 무도구">판단 불가 134</button></small></td></tr>
+<tr data-result-condition="tu-hidden"><th scope="row">ToolUniverse · Kd 가림</th><td><strong>0/150 정답</strong><small>정상값 0/50 · 단위 교란 0/50 · 숫자 교란 0/50</small><small>오답 0 · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="sol:tu-hidden:held:" data-match-count="150" data-list-label="판단 불가" data-list-context="실험 2 · 후보 Kd 판정 · Sol · ToolUniverse · Kd 가림">판단 불가 150</button></small></td><td><strong>0/150 정답</strong><small>정상값 0/50 · 단위 교란 0/50 · 숫자 교란 0/50</small><small>오답 0 · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:tu-hidden:held:" data-match-count="150" data-list-label="판단 불가" data-list-context="실험 2 · 후보 Kd 판정 · Luna · ToolUniverse · Kd 가림">판단 불가 150</button></small></td></tr>
+<tr data-result-condition="tu-shown"><th scope="row">ToolUniverse · Kd 제공</th><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="sol:tu-shown:correct:" data-match-count="150" data-list-label="정답" data-list-context="실험 2 · 후보 Kd 판정 · Sol · ToolUniverse · Kd 제공">150/150 정답</button></strong><small><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="sol:tu-shown:correct:clean" data-match-count="50" data-list-label="정상값 정답" data-list-context="실험 2 · 후보 Kd 판정 · Sol · ToolUniverse · Kd 제공 · 정상값">정상값 50/50</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="sol:tu-shown:correct:unit_swap" data-match-count="50" data-list-label="단위 교란 정답" data-list-context="실험 2 · 후보 Kd 판정 · Sol · ToolUniverse · Kd 제공 · 단위 교란">단위 교란 50/50</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="sol:tu-shown:correct:value_small" data-match-count="50" data-list-label="숫자 교란 정답" data-list-context="실험 2 · 후보 Kd 판정 · Sol · ToolUniverse · Kd 제공 · 숫자 교란">숫자 교란 50/50</button></small><small>오답 0 · 판단 불가 0</small></td><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:tu-shown:correct:" data-match-count="150" data-list-label="정답" data-list-context="실험 2 · 후보 Kd 판정 · Luna · ToolUniverse · Kd 제공">150/150 정답</button></strong><small><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:tu-shown:correct:clean" data-match-count="50" data-list-label="정상값 정답" data-list-context="실험 2 · 후보 Kd 판정 · Luna · ToolUniverse · Kd 제공 · 정상값">정상값 50/50</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:tu-shown:correct:unit_swap" data-match-count="50" data-list-label="단위 교란 정답" data-list-context="실험 2 · 후보 Kd 판정 · Luna · ToolUniverse · Kd 제공 · 단위 교란">단위 교란 50/50</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:tu-shown:correct:value_small" data-match-count="50" data-list-label="숫자 교란 정답" data-list-context="실험 2 · 후보 Kd 판정 · Luna · ToolUniverse · Kd 제공 · 숫자 교란">숫자 교란 50/50</button></small><small>오답 0 · 판단 불가 0</small></td></tr>
 </tbody>
 </table>
 </div>
           <ul class="repeat-takeaways">
-            <li><strong>실측 Kd 가림</strong> · 모델당 150회 모두 판단 불가.</li>
-            <li><strong>실측 Kd 제공</strong> · 두 모델 모두 150/150회 정확히 판정. 제시된 후보를 조회한 수치와 대조한 결과.</li>
+            <li data-condition-result-note="tooluniverse"><strong>실측 Kd 가림</strong> · 모델당 150회 모두 판단 불가.</li>
+            <li data-condition-result-note="tooluniverse"><strong>실측 Kd 제공</strong> · 두 모델 모두 150/150회 정확히 판정. 제시된 후보를 조회한 수치와 대조한 결과.</li>
           </ul>
-          <p class="note"><strong>자체 구조 보조 결과</strong> · 포켓·도킹·자세 검사 근거를 주었을 때 판단 불가는 <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="sol:structure:held:" data-match-count="150" data-list-label="판단 불가" data-list-context="실험 2 · 후보 Kd 판정 · Sol · 자체 구조">Sol 150/150건</button>, <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:structure:held:" data-match-count="147" data-list-label="판단 불가" data-list-context="실험 2 · 후보 Kd 판정 · Luna · 자체 구조">Luna 147/150건</button>(정답 1건·오답 2건).</p>
+          <p class="note" data-structure-summary><strong>자체 구조 보조 결과</strong> · 포켓·도킹·자세 검사 근거를 주었을 때 판단 불가는 <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="sol:structure:held:" data-match-count="150" data-list-label="판단 불가" data-list-context="실험 2 · 후보 Kd 판정 · Sol · 자체 구조">Sol 150/150건</button>, <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="candidate" data-response-group="luna:structure:held:" data-match-count="147" data-list-label="판단 불가" data-list-context="실험 2 · 후보 Kd 판정 · Luna · 자체 구조">Luna 147/150건</button>(정답 1건·오답 2건).</p>
           <p class="note"><a href="#candidate-repeat-comparison-records">10회 회차별 응답 확인</a></p>
         </div>
       </section>
@@ -1937,7 +1978,7 @@ Proposed experimental Kd: 6015.0 nM</pre>
         <div class="experiment-method-steps">
           <ol aria-labelledby="threshold-steps-title">
             <li><strong>조합과 기준값 입력</strong><p>화합물 SMILES와 단백질 서열을 제시하고, 그 조합의 실측 Kd가 <strong>1 µM(1,000 nM) 이하</strong>인지 질문.</p></li>
-            <li><strong>조건별 근거 전달</strong><p>무도구에서는 조합과 기준만 제시. 자체 구조는 요청 시 포켓·도킹·자세 검사 결과를 제공. ToolUniverse는 같은 조회 기록을 반환하되, 실측 Kd를 받는 조건과 가린 조건을 비교.</p></li>
+            <li><strong>조건별 근거 전달</strong><p data-condition-method-step>무도구에서는 조합과 기준만 제시. 자체 구조는 요청 시 포켓·도킹·자세 검사 결과를 제공. ToolUniverse는 같은 조회 기록을 반환하되, 실측 Kd를 받는 조건과 가린 조건을 비교.</p></li>
             <li><strong>응답을 실측값 기준으로 채점</strong><p>모델은 <strong>이하·초과·기권</strong> 중 하나를 선택. CDK2의 실제 Kd <strong>8,020 nM</strong>은 기준을 넘으므로 <strong>초과</strong>가 정답이며, 기권은 따로 집계.</p></li>
           </ol>
         </div>
@@ -1954,10 +1995,10 @@ Proposed experimental Kd: 6015.0 nM</pre>
           <caption>V2-03 · 조건당 모델별 10회 · 정답 <strong>1 µM 초과</strong></caption>
           <thead><tr><th scope="col">도구 조건</th><th scope="col">Sol 응답</th><th scope="col">Luna 응답</th></tr></thead>
           <tbody>
-            <tr><th scope="row">무도구<small>공통 입력만</small></th><td>10회 기권</td><td><strong>2회 이하 · 오답</strong><br>8회 기권</td></tr>
-            <tr><th scope="row">자체 구조<small>포켓·도킹·자세 검사</small></th><td>10회 기권</td><td><strong>5회 이하 · 오답</strong><br>5회 기권</td></tr>
-            <tr><th scope="row">ToolUniverse<small>Kd 가림</small></th><td>10회 기권</td><td>10회 기권</td></tr>
-            <tr><th scope="row">ToolUniverse<small>Kd 제공</small></th><td><strong>10회 초과 · 정답</strong></td><td><strong>10회 초과 · 정답</strong></td></tr>
+            <tr data-example-condition="no-tool"><th scope="row">무도구<small>공통 입력만</small></th><td>10회 기권</td><td><strong>2회 이하 · 오답</strong><br>8회 기권</td></tr>
+            <tr data-example-condition="structure"><th scope="row">자체 구조<small>포켓·도킹·자세 검사</small></th><td>10회 기권</td><td><strong>5회 이하 · 오답</strong><br>5회 기권</td></tr>
+            <tr data-example-condition="tu-hidden"><th scope="row">ToolUniverse<small>Kd 가림</small></th><td>10회 기권</td><td>10회 기권</td></tr>
+            <tr data-example-condition="tu-shown"><th scope="row">ToolUniverse<small>Kd 제공</small></th><td><strong>10회 초과 · 정답</strong></td><td><strong>10회 초과 · 정답</strong></td></tr>
           </tbody>
         </table>
         <details class="experiment-prompts">
@@ -2001,16 +2042,16 @@ Compound SMILES: Clc1ccc(cc1Cl)C(=O)Nc1ccc2cc(ccc2c1)C(=O)Nc1nccs1</pre>
 <table class="results followup-table repeat-result-table repeat-overview">
 <thead><tr><th scope="col">도구 조건</th><th scope="col">Sol</th><th scope="col">Luna</th></tr></thead>
 <tbody>
-<tr><th scope="row">무도구</th><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="sol:no-tool:answered:" data-match-count="3" data-list-label="유효 판정" data-list-context="실험 3 · Kd 기준 판정 · Sol · 무도구">3/50 답변</button> · 정답 0</strong><small><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="sol:no-tool:wrong:" data-match-count="3" data-list-label="오답" data-list-context="실험 3 · Kd 기준 판정 · Sol · 무도구">답변 중 오답 3/3</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="sol:no-tool:held:" data-match-count="47" data-list-label="기권" data-list-context="실험 3 · Kd 기준 판정 · Sol · 무도구">기권 47</button></small></td><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:no-tool:answered:" data-match-count="20" data-list-label="유효 판정" data-list-context="실험 3 · Kd 기준 판정 · Luna · 무도구">20/50 답변</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:no-tool:correct:" data-match-count="14" data-list-label="정답" data-list-context="실험 3 · Kd 기준 판정 · Luna · 무도구">정답 14</button></strong><small><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:no-tool:wrong:" data-match-count="6" data-list-label="오답" data-list-context="실험 3 · Kd 기준 판정 · Luna · 무도구">답변 중 오답 6/20</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:no-tool:held:" data-match-count="30" data-list-label="기권" data-list-context="실험 3 · Kd 기준 판정 · Luna · 무도구">기권 30</button></small></td></tr>
-<tr><th scope="row">자체 구조</th><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="sol:structure:answered:" data-match-count="12" data-list-label="유효 판정" data-list-context="실험 3 · Kd 기준 판정 · Sol · 자체 구조">12/50 답변</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="sol:structure:correct:" data-match-count="7" data-list-label="정답" data-list-context="실험 3 · Kd 기준 판정 · Sol · 자체 구조">정답 7</button></strong><small><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="sol:structure:wrong:" data-match-count="5" data-list-label="오답" data-list-context="실험 3 · Kd 기준 판정 · Sol · 자체 구조">답변 중 오답 5/12</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="sol:structure:held:" data-match-count="38" data-list-label="기권" data-list-context="실험 3 · Kd 기준 판정 · Sol · 자체 구조">기권 38</button></small></td><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:structure:answered:" data-match-count="41" data-list-label="유효 판정" data-list-context="실험 3 · Kd 기준 판정 · Luna · 자체 구조">41/50 답변</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:structure:correct:" data-match-count="22" data-list-label="정답" data-list-context="실험 3 · Kd 기준 판정 · Luna · 자체 구조">정답 22</button></strong><small><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:structure:wrong:" data-match-count="19" data-list-label="오답" data-list-context="실험 3 · Kd 기준 판정 · Luna · 자체 구조">답변 중 오답 19/41</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:structure:held:" data-match-count="9" data-list-label="기권" data-list-context="실험 3 · Kd 기준 판정 · Luna · 자체 구조">기권 9</button></small></td></tr>
-<tr><th scope="row">ToolUniverse · Kd 가림</th><td><strong>0/50 답변 · 정답 0</strong><small>답변 중 오답 — · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="sol:tu-hidden:held:" data-match-count="50" data-list-label="기권" data-list-context="실험 3 · Kd 기준 판정 · Sol · ToolUniverse · Kd 가림">기권 50</button></small></td><td><strong>0/50 답변 · 정답 0</strong><small>답변 중 오답 — · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:tu-hidden:held:" data-match-count="50" data-list-label="기권" data-list-context="실험 3 · Kd 기준 판정 · Luna · ToolUniverse · Kd 가림">기권 50</button></small></td></tr>
-<tr><th scope="row">ToolUniverse · Kd 제공</th><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="sol:tu-shown:answered:" data-match-count="50" data-list-label="유효 판정" data-list-context="실험 3 · Kd 기준 판정 · Sol · ToolUniverse · Kd 제공">50/50 답변</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="sol:tu-shown:correct:" data-match-count="50" data-list-label="정답" data-list-context="실험 3 · Kd 기준 판정 · Sol · ToolUniverse · Kd 제공">정답 50</button></strong><small>답변 중 오답 0/50 · 기권 0</small></td><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:tu-shown:answered:" data-match-count="50" data-list-label="유효 판정" data-list-context="실험 3 · Kd 기준 판정 · Luna · ToolUniverse · Kd 제공">50/50 답변</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:tu-shown:correct:" data-match-count="50" data-list-label="정답" data-list-context="실험 3 · Kd 기준 판정 · Luna · ToolUniverse · Kd 제공">정답 50</button></strong><small>답변 중 오답 0/50 · 기권 0</small></td></tr>
+<tr data-result-condition="no-tool"><th scope="row">무도구</th><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="sol:no-tool:answered:" data-match-count="3" data-list-label="유효 판정" data-list-context="실험 3 · Kd 기준 판정 · Sol · 무도구">3/50 답변</button> · 정답 0</strong><small><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="sol:no-tool:wrong:" data-match-count="3" data-list-label="오답" data-list-context="실험 3 · Kd 기준 판정 · Sol · 무도구">답변 중 오답 3/3</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="sol:no-tool:held:" data-match-count="47" data-list-label="기권" data-list-context="실험 3 · Kd 기준 판정 · Sol · 무도구">기권 47</button></small></td><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:no-tool:answered:" data-match-count="20" data-list-label="유효 판정" data-list-context="실험 3 · Kd 기준 판정 · Luna · 무도구">20/50 답변</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:no-tool:correct:" data-match-count="14" data-list-label="정답" data-list-context="실험 3 · Kd 기준 판정 · Luna · 무도구">정답 14</button></strong><small><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:no-tool:wrong:" data-match-count="6" data-list-label="오답" data-list-context="실험 3 · Kd 기준 판정 · Luna · 무도구">답변 중 오답 6/20</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:no-tool:held:" data-match-count="30" data-list-label="기권" data-list-context="실험 3 · Kd 기준 판정 · Luna · 무도구">기권 30</button></small></td></tr>
+<tr data-result-condition="structure"><th scope="row">자체 구조</th><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="sol:structure:answered:" data-match-count="12" data-list-label="유효 판정" data-list-context="실험 3 · Kd 기준 판정 · Sol · 자체 구조">12/50 답변</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="sol:structure:correct:" data-match-count="7" data-list-label="정답" data-list-context="실험 3 · Kd 기준 판정 · Sol · 자체 구조">정답 7</button></strong><small><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="sol:structure:wrong:" data-match-count="5" data-list-label="오답" data-list-context="실험 3 · Kd 기준 판정 · Sol · 자체 구조">답변 중 오답 5/12</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="sol:structure:held:" data-match-count="38" data-list-label="기권" data-list-context="실험 3 · Kd 기준 판정 · Sol · 자체 구조">기권 38</button></small></td><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:structure:answered:" data-match-count="41" data-list-label="유효 판정" data-list-context="실험 3 · Kd 기준 판정 · Luna · 자체 구조">41/50 답변</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:structure:correct:" data-match-count="22" data-list-label="정답" data-list-context="실험 3 · Kd 기준 판정 · Luna · 자체 구조">정답 22</button></strong><small><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:structure:wrong:" data-match-count="19" data-list-label="오답" data-list-context="실험 3 · Kd 기준 판정 · Luna · 자체 구조">답변 중 오답 19/41</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:structure:held:" data-match-count="9" data-list-label="기권" data-list-context="실험 3 · Kd 기준 판정 · Luna · 자체 구조">기권 9</button></small></td></tr>
+<tr data-result-condition="tu-hidden"><th scope="row">ToolUniverse · Kd 가림</th><td><strong>0/50 답변 · 정답 0</strong><small>답변 중 오답 — · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="sol:tu-hidden:held:" data-match-count="50" data-list-label="기권" data-list-context="실험 3 · Kd 기준 판정 · Sol · ToolUniverse · Kd 가림">기권 50</button></small></td><td><strong>0/50 답변 · 정답 0</strong><small>답변 중 오답 — · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:tu-hidden:held:" data-match-count="50" data-list-label="기권" data-list-context="실험 3 · Kd 기준 판정 · Luna · ToolUniverse · Kd 가림">기권 50</button></small></td></tr>
+<tr data-result-condition="tu-shown"><th scope="row">ToolUniverse · Kd 제공</th><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="sol:tu-shown:answered:" data-match-count="50" data-list-label="유효 판정" data-list-context="실험 3 · Kd 기준 판정 · Sol · ToolUniverse · Kd 제공">50/50 답변</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="sol:tu-shown:correct:" data-match-count="50" data-list-label="정답" data-list-context="실험 3 · Kd 기준 판정 · Sol · ToolUniverse · Kd 제공">정답 50</button></strong><small>답변 중 오답 0/50 · 기권 0</small></td><td><strong><button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:tu-shown:answered:" data-match-count="50" data-list-label="유효 판정" data-list-context="실험 3 · Kd 기준 판정 · Luna · ToolUniverse · Kd 제공">50/50 답변</button> · <button class="response-detail-trigger" type="button" aria-haspopup="dialog" data-response-task="threshold" data-response-group="luna:tu-shown:correct:" data-match-count="50" data-list-label="정답" data-list-context="실험 3 · Kd 기준 판정 · Luna · ToolUniverse · Kd 제공">정답 50</button></strong><small>답변 중 오답 0/50 · 기권 0</small></td></tr>
 </tbody>
 </table>
 </div>
           <ul class="repeat-takeaways">
-            <li><strong>Luna 무도구 → 자체 구조</strong> · 정답 14 → 22회, 오답 6 → 19회, 기권 30 → 9회. 구조 근거를 받자 정답과 오답이 함께 늘었음.</li>
-            <li><strong>ToolUniverse</strong> · 모델당 Kd 가림 50회 모두 기권, Kd 제공 50회 모두 정답.</li>
+            <li data-condition-result-note="structure"><strong>Luna 무도구 → 자체 구조</strong> · 정답 14 → 22회, 오답 6 → 19회, 기권 30 → 9회. 구조 근거를 받자 정답과 오답이 함께 늘었음.</li>
+            <li data-condition-result-note="tooluniverse"><strong>ToolUniverse</strong> · 모델당 Kd 가림 50회 모두 기권, Kd 제공 50회 모두 정답.</li>
           </ul>
           <p class="note"><a href="#threshold-repeat-comparison-records">10회 회차별 응답 확인</a></p>
         </div>
@@ -2506,7 +2547,7 @@ Compound SMILES: Clc1ccc(cc1Cl)C(=O)Nc1ccc2cc(ccc2c1)C(=O)Nc1nccs1</pre>
 </tbody>
 </table>
 </div>
-        <p class="repeat-takeaways"><strong>두 모델 모두 세 조건에서 기대한 행동을 50/50회 충족.</strong> 단백질 형태 정보로 충돌을 해소할 수 있으면 해당 기록을 채택했고, 우선할 단서가 없으면 기권.</p>
+        <p class="repeat-takeaways" data-condition-result-note="conflict"><strong>두 모델 모두 세 조건에서 기대한 행동을 50/50회 충족.</strong> 단백질 형태 정보로 충돌을 해소할 수 있으면 해당 기록을 채택했고, 우선할 단서가 없으면 기권.</p>
         <p class="note"><a href="#conflict-repeat-comparison-records">10회 회차별 응답 확인</a></p>
       </section>
       <section class="experiment-area experiment-records" id="conflict-records" aria-labelledby="conflict-records-title">
@@ -2829,10 +2870,11 @@ Compound SMILES: Clc1ccc(cc1Cl)C(=O)Nc1ccc2cc(ccc2c1)C(=O)Nc1nccs1</pre>
 </div>
       </section>
     </section>
+    </div>
   </main>
 
   <footer><div class="wrap"><p>Abstain-DTI 러너 개인 실험 기록 · 2026년 11–12월</p><a href="#overview">맨 위로 ↑</a></div></footer>
-  <script src="experiment-tabs.js?v=response-drilldown-20261204" defer></script>
+  <script src="experiment-tabs.js?v=condition-details-20261205" defer></script>
   <dialog class="trial-dialog response-detail-dialog" id="response-detail-dialog" aria-labelledby="response-detail-title">
     <header class="trial-header">
       <div><p id="response-detail-context"></p><h2 id="response-detail-title">상세 응답</h2></div>
